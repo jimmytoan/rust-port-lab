@@ -1,0 +1,126 @@
+{
+ "run_id": "20261127-021647-A-86ae",
+ "ts": "2026-11-26T18:22:51+00:00",
+ "tag": "pilot",
+ "arm": "A",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 133.9,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.19922139999999997,
+  "turns": 9,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 16,
+  "output_tokens": 13971,
+  "cache_read_tokens": 93594,
+  "cache_write_tokens": 20048,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 13971,
+    "cacheReadInputTokens": 93594,
+    "cacheCreationInputTokens": 20048,
+    "webSearchRequests": 0,
+    "costUSD": 0.19922139999999997,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4595,
+    "cacheCreationEphemeral5mInputTokens": 20048,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 7,
+  "write": 1,
+  "edit": 0,
+  "read": 0,
+  "oracle": 0
+ },
+ "oracle_calls": [],
+ "first_oracle": null,
+ "grade": {
+  "builds": true,
+  "build_s": 5.2,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 408,
+   "unsafe": 0,
+   "unwrap": 9,
+   "expect": 7,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "deadpool-postgres",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 125.9,
+  "holdout": {
+   "cases": [
+    "ho-db-down-recover",
+    "ho-post-health",
+    "ho-receipt-traversal"
+   ],
+   "cases_differing": 3,
+   "by_class": {
+    "status": 2,
+    "body": 5,
+    "headers": 3,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "cold_start_ms": 194
+  },
+  "dev": {
+   "cases": [
+    "db-down",
+    "method-not-allowed"
+   ],
+   "cases_differing": 2,
+   "by_class": {
+    "status": 1,
+    "body": 3,
+    "headers": 2,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "cold_start_ms": 150
+  }
+ },
+ "grade_before": {
+  "holdout": {
+   "cases_differing": 11,
+   "diffs": null,
+   "by_class": {
+    "status": 2,
+    "body": 42,
+    "headers": 3,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  }
+ },
+ "regraded": "2026-11-26T18:29:50+00:00"
+}

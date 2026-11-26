@@ -98,9 +98,10 @@ def main() -> None:
         print(f"mutant {name:22s} {kind:34s} caught={caught} " + json.dumps({k: v for k, v in row.items() if k in ('dev', 'holdout')})[:300])
 
     report["pass"] = ok
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=1))
-    print("SELFTEST", "PASS" if ok else "FAIL", f"-> {OUT.relative_to(stack.ROOT)}")
+    out = OUT.with_name("selftest-partial.json") if args.only else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=1))
+    print("SELFTEST", "PASS" if ok else "FAIL", f"-> {out.relative_to(stack.ROOT)}")
 
 
 if __name__ == "__main__":

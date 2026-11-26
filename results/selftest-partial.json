@@ -1,0 +1,55 @@
+{
+ "ts": "2026-11-27 02:23:51",
+ "pvp": {},
+ "mutants": [
+  {
+   "name": "products-limit-19",
+   "kind": "off-by-one",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 41,
+    "by_class": {
+     "status": 0,
+     "body": 41,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "dev-traffic-0",
+     "dev-traffic-1",
+     "dev-traffic-2",
+     "dev-traffic-3",
+     "dev-traffic-4",
+     "dev-traffic-5",
+     "metrics-after-traffic",
+     "products-category",
+     "products-default-category"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "default-category",
+   "kind": "default value",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 1,
+    "by_class": {
+     "status": 0,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "products-default-category"
+    ]
+   },
+   "caught": true
+  }
+ ],
+ "pass": true
+}

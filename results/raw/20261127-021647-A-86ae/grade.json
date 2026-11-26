@@ -1,0 +1,266 @@
+{
+ "builds": true,
+ "build_s": 5.2,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 408,
+  "unsafe": 0,
+  "unwrap": 9,
+  "expect": 7,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "deadpool-postgres",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 125.9,
+ "holdout": {
+  "cases": [
+   "ho-db-down-recover",
+   "ho-post-health",
+   "ho-receipt-traversal"
+  ],
+  "cases_differing": 3,
+  "diffs": [
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "0: POST /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": null,
+     "allow": "GET,HEAD"
+    }
+   },
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "0: POST /health",
+    "class": "body",
+    "expected": {
+     "detail": "Method Not Allowed"
+    },
+    "got": ""
+   },
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "1: GET /orders",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": null,
+     "allow": "POST"
+    }
+   },
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "1: GET /orders",
+    "class": "body",
+    "expected": {
+     "detail": "Method Not Allowed"
+    },
+    "got": ""
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "status",
+    "expected": 404,
+    "got": 200
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": null
+    },
+    "got": {
+     "content-type": "text/plain;charset=utf-8",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "body",
+    "expected": {
+     "detail": "Not Found"
+    },
+    "got": "should not leak via traversal\n"
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    },
+    "got": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "products": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    }
+   }
+  ],
+  "by_class": {
+   "status": 2,
+   "body": 5,
+   "headers": 3,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 194
+ },
+ "dev": {
+  "cases": [
+   "db-down",
+   "method-not-allowed"
+  ],
+  "cases_differing": 2,
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": null,
+     "allow": "GET,HEAD,POST"
+    }
+   },
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "body",
+    "expected": {
+     "detail": "Method Not Allowed"
+    },
+    "got": ""
+   },
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "1: PUT /orders",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": null,
+     "allow": "POST"
+    }
+   },
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "1: PUT /orders",
+    "class": "body",
+    "expected": {
+     "detail": "Method Not Allowed"
+    },
+    "got": ""
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 3,
+   "headers": 2,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 150
+ }
+}

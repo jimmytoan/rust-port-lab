@@ -83,11 +83,33 @@ def metrics_body(body):
     return out
 
 
+PRODUCTS_LIMIT = 20
+
+
+def price_ties(body):
+    """R7: /products is `ORDER BY price LIMIT 20`; SQL leaves the order of equal prices unspecified (it follows the
+    query plan, which can change between custom and generic prepared plans). Rows with equal price are sorted by id,
+    and when the page is full, rows tied with the last price keep only their price, because LIMIT may cut that tie
+    at a different row. Prices, their order, page length and every other row are still compared exactly."""
+    if not (isinstance(body, list) and body and all(isinstance(r, dict) and "price" in r for r in body)):
+        return body
+    rows = sorted(body, key=lambda r: (r["price"], str(r.get("id"))))
+    if [r["price"] for r in rows] != [r["price"] for r in body]:
+        return body  # not ordered by price at all: leave it so the diff shows
+    if len(rows) == PRODUCTS_LIMIT:
+        last = rows[-1]["price"]
+        rows = [r if r["price"] != last else {"price": last, "tie_at_limit": True} for r in rows]
+    return rows
+
+
 def response(path: str, resp: dict) -> dict:
-    """Apply R1-R4 to one recorded response {status, headers, body, kind}."""
+    """Apply R1-R4 and R7 to one recorded response {status, headers, body, kind}."""
     body = resp.get("body")
-    if path.split("?")[0].rstrip("/") == "/metrics":
+    base = path.split("?")[0].rstrip("/")
+    if base == "/metrics":
         body = metrics_body(body)
+    elif base == "/products" and resp.get("status") == 200:
+        body = price_ties(body)
     return {
         "status": resp["status"],
         "headers": headers(resp.get("headers") or {}),

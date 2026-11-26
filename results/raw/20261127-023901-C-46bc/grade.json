@@ -1,0 +1,69 @@
+{
+ "builds": true,
+ "build_s": 4.3,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 578,
+  "unsafe": 0,
+  "unwrap": 17,
+  "expect": 4,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "form_urlencoded",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": true
+ },
+ "image_mb": 147.4,
+ "holdout": {
+  "cases": [
+   "ho-post-health"
+  ],
+  "cases_differing": 1,
+  "diffs": [
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "0: POST /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,HEAD"
+    }
+   }
+  ],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 236
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 131
+ }
+}

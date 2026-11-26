@@ -1,0 +1,90 @@
+[
+ {
+  "t": 138,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 2,
+   "diffs": 2,
+   "by_class": {
+    "status": 0,
+    "body": 1,
+    "headers": 1,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [
+   "method-not-allowed",
+   "product-bad-id"
+  ],
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,POST"
+    }
+   },
+   {
+    "case": "product-bad-id",
+    "group": "products",
+    "step": "0: GET /products/abc",
+    "class": "body",
+    "expected": {
+     "detail": [
+      {
+       "type": "int_parsing",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as an integer",
+       "input": "abc"
+      }
+     ]
+    },
+    "got": {
+     "detail": [
+      {
+       "input": "abc",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as integer",
+       "type": "int_parsing"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "t": 240,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [],
+  "diffs": []
+ }
+]

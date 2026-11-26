@@ -1,0 +1,52 @@
+{
+ "builds": true,
+ "build_s": 5.1,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 508,
+  "unsafe": 0,
+  "unwrap": 20,
+  "expect": 1,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "form_urlencoded",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 147.4,
+ "holdout": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 143
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "cold_start_ms": 136
+ }
+}

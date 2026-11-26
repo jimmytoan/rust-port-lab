@@ -26,7 +26,7 @@ def main() -> None:
     by_arm = defaultdict(list)
     for r in good:
         by_arm[(r["arm"], r["model"])].append(r)
-    cols = ["arm", "model", "n", "builds", "holdout cases differ (of 32)", "of which novel", "holdout diffs by class",
+    cols = ["arm", "model", "n", "builds", "holdout cases differ (of 33)", "of which novel", "holdout diffs by class",
             "dev cases differ (of 33)", "first oracle: cases differ", "oracle calls", "cost $", "turns", "wall min",
             "rust loc", "unwrap+expect", "unsafe", "own tests", "stopped by"]
     print("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols))
