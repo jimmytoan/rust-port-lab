@@ -1,0 +1,10 @@
+.env
+.env.*
+target/
+**/target/
+.venv/
+__pycache__/
+*.pyc
+runtime/
+results/raw/*/workspace/**/target/
+.DS_Store

@@ -1,0 +1,350 @@
+{
+ "ts": "2026-11-27 01:49:56",
+ "pvp": {
+  "dev": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "seconds": 167
+  },
+  "holdout": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "seconds": 185
+  }
+ },
+ "mutants": [
+  {
+   "name": "order-status-200",
+   "kind": "wrong status code",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 8,
+    "by_class": {
+     "status": 8,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "dev-traffic-0",
+     "dev-traffic-1",
+     "dev-traffic-3",
+     "dev-traffic-4",
+     "dev-traffic-5",
+     "order-to-receipt",
+     "orders-concurrent",
+     "receipts-volume-full"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "receipt-content-type",
+   "kind": "wrong header",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 2,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 2,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "order-to-receipt",
+     "receipt-planted"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "products-limit-19",
+   "kind": "off-by-one",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 41,
+    "by_class": {
+     "status": 0,
+     "body": 41,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "dev-traffic-0",
+     "dev-traffic-1",
+     "dev-traffic-2",
+     "dev-traffic-3",
+     "dev-traffic-4",
+     "dev-traffic-5",
+     "metrics-after-traffic",
+     "products-category",
+     "products-default-category"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "pool-timeout-500",
+   "kind": "error path: status",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 2,
+    "by_class": {
+     "status": 2,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "db-down",
+     "pool-exhausted"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "redis-error-body",
+   "kind": "error path: body",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 2,
+    "by_class": {
+     "status": 0,
+     "body": 2,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "cart-wrongtype"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "cart-no-ttl",
+   "kind": "side effect: Redis TTL",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 9,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 9,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "cart-concurrent-writes",
+     "cart-roundtrip",
+     "cart-string-product-id",
+     "dev-traffic-0",
+     "dev-traffic-1",
+     "dev-traffic-2",
+     "dev-traffic-3",
+     "dev-traffic-4",
+     "dev-traffic-5"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "queue-extra-field",
+   "kind": "side effect: queue payload",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 2,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 2,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "orders-concurrent",
+     "receipts-volume-full"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "missing-product-200",
+   "kind": "missing 404",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 6,
+    "by_class": {
+     "status": 3,
+     "body": 3,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "metrics-after-traffic",
+     "product-missing"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "pool-wait-30s",
+   "kind": "error path: pool config",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 2,
+    "by_class": {
+     "status": 1,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 1,
+     "harness": 0
+    },
+    "cases": [
+     "db-down",
+     "pool-exhausted"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "cart-raw-strings",
+   "kind": "body shape",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 12,
+    "by_class": {
+     "status": 0,
+     "body": 12,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "cart-concurrent-writes",
+     "cart-roundtrip",
+     "cart-string-product-id",
+     "dev-traffic-0",
+     "dev-traffic-1",
+     "dev-traffic-2",
+     "dev-traffic-3",
+     "dev-traffic-4",
+     "dev-traffic-5"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "generic-500-body",
+   "kind": "error path: body",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 7,
+    "by_class": {
+     "status": 0,
+     "body": 7,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "cart-invalid-json",
+     "cart-missing-product-id",
+     "db-down",
+     "order-invalid-json",
+     "order-missing-items",
+     "redis-down"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "default-category",
+   "kind": "default value",
+   "expected_catch": "dev",
+   "dev": {
+    "diffs": 1,
+    "by_class": {
+     "status": 0,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "products-default-category"
+    ]
+   },
+   "caught": true
+  },
+  {
+   "name": "user-id-coerced",
+   "kind": "type coercion (only numeric ids)",
+   "expected_catch": "holdout",
+   "dev": {
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": []
+   },
+   "holdout": {
+    "diffs": 1,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 1,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "ho-order-numeric-user-queued"
+    ]
+   },
+   "caught": true,
+   "silent_on_dev": true
+  }
+ ],
+ "pass": true
+}
