@@ -43,6 +43,8 @@ MUTANTS = [
     ("default-category", "default value", 'def products(category: str = "cat-1"):', 'def products(category: str = "cat-0"):', "dev"),
     ("user-id-coerced", "type coercion (only numeric ids)", '"user_id": body["user_id"], "items": body["items"]}',
      '"user_id": str(body["user_id"]), "items": body["items"]}', "holdout"),
+    # added after the pilot: arm B's port sorted on a text cast; only the v2 sparse-category case can see it
+    ("order-by-text", "sort on text cast (only prices >= 10)", "ORDER BY price LIMIT 20", "ORDER BY price::text LIMIT 20", "holdout"),
 ]
 
 
@@ -89,7 +91,7 @@ def main() -> None:
             out = replay.diff_run(c, tag, use_cache=True)
             row[c.stem] = {"diffs": out["summary"]["diffs"], "by_class": out["summary"]["by_class"],
                            "cases": sorted({d["case"] for d in out["diffs"]})}
-        caught = row[expect.replace("dev", "dev")]["diffs"] > 0 if expect == "dev" else row["holdout"]["diffs"] > 0
+        caught = row[expect]["diffs"] > 0
         row["caught"] = caught
         if expect == "holdout":
             row["silent_on_dev"] = row["dev"]["diffs"] == 0

@@ -5,9 +5,12 @@
 
 Arms (same task text, same model, same tools except where noted):
   A plain  : Python source + task. May write its own tests.
-  B oracle : A + run_oracle tool + the dev corpus and the oracle's rules.
+  A2 corpus: A + the dev corpus and the oracle's rules as files, but no tool to replay them.
+  B oracle : A2 + run_oracle tool.
   C skill  : B + skills/port-with-oracle/SKILL.md, which the prompt tells it to follow.
-Every finished run is graded on the hidden holdout corpus (never in the workspace) and on the dev corpus.
+  D load   : C + run_load tool (the same 20 s load test grading uses, Python's numbers alongside).
+Every finished run is graded on the hidden holdout corpus (never in the workspace), on the dev corpus, with the original
+compose healthcheck run inside the container, and with a 20 s load test against Python's numbers (the load gate).
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from claude_agent_sdk import (AssistantMessage, ClaudeAgentOptions, ResultMessag
                               ToolUseBlock, UserMessage, create_sdk_mcp_server, query, tool)
 from dotenv import load_dotenv
 
+from loadtest import run as loadtest
 from oracle import replay, stack
 
 ROOT = stack.ROOT
@@ -62,8 +66,14 @@ What "done" means:
 Limits: about {max_turns} turns and ${max_usd} of model spend; long Rust builds count against your time. Use a release build only in the Dockerfile.
 """
 
+CORPUS_TEXT = """
+You may write your own tests. A recorded traffic corpus is at /work/oracle/dev.jsonl: normal traffic plus bad input, missing ids,
+concurrency, and fault states such as Redis down, Postgres down, pool exhaustion and a full receipts volume. The rules for how
+responses and side effects are compared against the Python service are in /work/oracle/RULES.md. You have no tool that replays it.
+"""
 ARM_TEXT = {
     "A": "\nYou may write your own tests.\n",
+    "A2": CORPUS_TEXT,
     "B": """
 You may write your own tests. You also have a differential oracle, the `run_oracle` tool: it builds /work/Dockerfile, then replays a
 recorded traffic corpus (/work/oracle/dev.jsonl: normal traffic plus bad input, missing ids, concurrency, and fault states such as
@@ -75,6 +85,40 @@ rules are in /work/oracle/RULES.md. A full run takes a few minutes.
 ARM_TEXT["C"] = ARM_TEXT["B"] + """
 A porting skill is at /work/SKILL.md. Read it first and follow its process.
 """
+ARM_TEXT["D"] = ARM_TEXT["C"] + """
+You also have a `run_load` tool: it builds /work/Dockerfile, starts it in the stack with the same CPU and memory limits as the
+Python service, runs a 20-second load test with the shop's traffic mix (64 connections), and prints throughput, latency, 5xx count,
+CPU seconds per 1,000 requests and peak memory next to the Python service's numbers. It takes about a minute.
+"""
+ORACLE_ARMS = ("B", "C", "D")
+CORPUS_ARMS = ("A2", "B", "C", "D")
+SKILL_ARMS = ("C", "D")
+LOAD_S = 20
+GATE = {"min_rps_ratio": 0.9, "max_extra_5xx": 0}
+_PY_LOAD: dict = {}
+
+
+def py_baseline() -> dict:
+    """Python (1 worker, as shipped) under the same 20 s load, measured once per harness process."""
+    if not _PY_LOAD:
+        _PY_LOAD.update(loadtest.measure("py1", duration=LOAD_S, label="baseline-20s", record=True, restore=True))
+    return _PY_LOAD
+
+
+def load_gate(cand: dict, py: dict) -> dict:
+    ratio = round(cand["rps"] / py["rps"], 3) if py.get("rps") else None
+    ok = ratio is not None and ratio >= GATE["min_rps_ratio"] and cand["errors"] - py["errors"] <= GATE["max_extra_5xx"]
+    return {"pass": ok, "rps_ratio": ratio, "extra_5xx": cand["errors"] - py["errors"]}
+
+
+def load_table(cand: dict, py: dict) -> str:
+    rows = [("", "Python (1 worker)", "your build")]
+    for k, label in (("rps", "req/s"), ("p50_ms", "p50 ms"), ("p99_ms", "p99 ms"), ("errors", "5xx or transport errors"),
+                     ("cpu_s_per_1k_req", "CPU s per 1k requests"), ("peak_mem_mb", "peak memory MB"),
+                     ("cold_start_ms", "cold start ms")):
+        rows.append((label, str(py.get(k)), str(cand.get(k))))
+    w = [max(len(r[i]) for r in rows) for i in range(3)]
+    return "\n".join("  ".join(c.ljust(w[i]) for i, c in enumerate(r)) for r in rows)
 
 
 def sh(cmd: list[str], timeout: int = 600, **kw) -> subprocess.CompletedProcess:
@@ -95,11 +139,11 @@ def make_workspace(run_dir: Path, arm: str) -> Path:
     shutil.copy(SERVICE_ENV, src / "service.env")
     shutil.copy(ROOT / "app" / "compose.upstream.yaml", src / "compose.yaml")
     (ws / ".dockerignore").write_text("target/\nsource/\noracle/\n")
-    if arm in ("B", "C"):
+    if arm in CORPUS_ARMS:
         (ws / "oracle").mkdir()
         shutil.copy(DEV_CORPUS, ws / "oracle" / "dev.jsonl")
         shutil.copy(ROOT / "oracle" / "RULES.md", ws / "oracle" / "RULES.md")
-    if arm == "C":
+    if arm in SKILL_ARMS:
         shutil.copy(ROOT / "skills" / "port-with-oracle" / "SKILL.md", ws / "SKILL.md")
     return ws
 
@@ -156,10 +200,21 @@ def grade(ws: Path, tag: str, log) -> dict:
     for name, corpus in (("holdout", HOLDOUT), ("dev", DEV_CORPUS)):
         try:
             out = replay.diff_run(corpus, tag, use_cache=True, log=log)
-            g[name] = {**out["summary"], "cold_start_ms": out["cold_start_ms"],
+            g[name] = {**out["summary"], "n_cases": out["summary"]["cases"], "cold_start_ms": out["cold_start_ms"],
                        "cases": sorted({d["case"] for d in out["diffs"]}), "diffs": out["diffs"]}
         except Exception as exc:  # never became healthy, etc.
             g[name] = {"error": f"{type(exc).__name__}: {str(exc)[:1500]}"}
+    try:
+        py = py_baseline()
+        cand = loadtest.measure("cand", image=tag, duration=LOAD_S, label=f"grade-{tag}", healthcheck=True,
+                                record=True, restore=True)
+        g["healthcheck"] = cand.pop("healthcheck", None)
+        g["load"] = {k: cand.get(k) for k in ("rps", "p50_ms", "p99_ms", "errors", "requests", "cpu_s_per_1k_req",
+                                              "peak_mem_mb", "cold_start_ms")}
+        g["load_py"] = {k: py.get(k) for k in g["load"]}
+        g["load_gate"] = load_gate(cand, py)
+    except Exception as exc:
+        g["load"] = {"error": f"{type(exc).__name__}: {str(exc)[:1500]}"}
     return g
 
 
@@ -267,7 +322,28 @@ async def one_run(arm: str, model: str, tag: str) -> dict:
         text += "\n\nlast lines of your service's log:\n" + out["cand_logs_tail"][-1500:]
         return {"content": [{"type": "text", "text": clip(text, 14000)}]}
 
-    tools = [t_sh, t_read, t_write, t_edit] + ([t_oracle] if arm in ("B", "C") else [])
+    load_calls: list[dict] = []
+
+    @tool("run_load", "Build /work/Dockerfile, run a 20 s load test against your build with the Python service's limits, and "
+          "print the numbers next to Python's.", {})
+    async def t_load(args: dict) -> dict:
+        counters["load"] = counters.get("load", 0) + 1
+        t1 = time.time()
+        ok, blog, bs = await asyncio.to_thread(build_image, ws, cand)
+        if not ok:
+            load_calls.append({"t": round(t1 - t0), "builds": False})
+            return {"content": [{"type": "text", "text": f"BUILD FAILED ({bs}s):\n{blog[-5000:]}"}]}
+        try:
+            py = await asyncio.to_thread(py_baseline)
+            res = await asyncio.to_thread(loadtest.measure, "cand", cand, LOAD_S, f"tool-{run_id}", 16, 4, False, True, False)
+        except Exception as exc:
+            load_calls.append({"t": round(t1 - t0), "builds": True, "error": str(exc)[:500]})
+            return {"content": [{"type": "text", "text": f"build ok ({bs}s) but the load test failed: {clip(str(exc), 4000)}"}]}
+        load_calls.append({"t": round(t1 - t0), "builds": True, **{k: res.get(k) for k in ("rps", "p50_ms", "p99_ms", "errors",
+                                                                                          "cpu_s_per_1k_req", "peak_mem_mb")}})
+        return {"content": [{"type": "text", "text": f"build ok ({bs}s)\n" + load_table(res, py)}]}
+
+    tools = [t_sh, t_read, t_write, t_edit] + ([t_oracle] if arm in ORACLE_ARMS else []) + ([t_load] if arm == "D" else [])
     server = create_sdk_mcp_server(name="lab", version="1.0.0", tools=tools)
     options = ClaudeAgentOptions(
         model=model, system_prompt=SYSTEM, tools=[], mcp_servers={"lab": server},
@@ -327,7 +403,7 @@ async def one_run(arm: str, model: str, tag: str) -> dict:
         "run_id": run_id, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tag": tag, "arm": arm,
         "model": model, "sdk": f"claude-agent-sdk {version('claude-agent-sdk')}", "effort": "medium",
         "rust_image": RUST_IMAGE, "limits": LIMITS, "elapsed_s": elapsed, "agent": agent, "tool_calls": counters,
-        "oracle_calls": [{k: v for k, v in c.items() if k != "diffs"} for c in oracle_calls],
+        "oracle_calls": [{k: v for k, v in c.items() if k != "diffs"} for c in oracle_calls], "load_calls": load_calls,
         "first_oracle": ({"t": first["t"], **first["summary"], "cases": first["cases"]} if first else None),
         "grade": {k: ({kk: vv for kk, vv in v.items() if kk != "diffs"} if isinstance(v, dict) else v)
                   for k, v in graded.items()},
@@ -339,8 +415,12 @@ async def one_run(arm: str, model: str, tag: str) -> dict:
     with (RESULTS / "runs.jsonl").open("a") as fh:
         fh.write(json.dumps(record, default=str) + "\n")
     h = graded.get("holdout", {})
-    print(f"    builds={graded['builds']} holdout: {h.get('cases_differing', h.get('error', '-'))}/{h.get('cases', '-')} cases differ "
-          f"{h.get('by_class', '')} loc={graded['code']['rust_loc']} oracle_calls={counters['oracle']}", flush=True)
+    ld, gate = graded.get("load", {}), graded.get("load_gate", {})
+    print(f"    builds={graded['builds']} holdout: {h.get('cases_differing', h.get('error', '-'))}/{h.get('n_cases', '-')} cases differ "
+          f"({', '.join(h.get('cases', []) if isinstance(h.get('cases'), list) else [])}) "
+          f"load: {ld.get('rps', ld.get('error', '-'))} rps, {ld.get('errors', '-')} err, gate={gate.get('pass')} "
+          f"healthcheck={(graded.get('healthcheck') or {}).get('ok')} loc={graded['code']['rust_loc']} "
+          f"oracle_calls={counters['oracle']} load_calls={counters.get('load', 0)}", flush=True)
     return record
 
 
@@ -357,6 +437,8 @@ async def main() -> None:
     if args.max_usd:
         LIMITS["max_usd"] = args.max_usd
     sh(["docker", "pull", "-q", RUST_IMAGE], timeout=900)
+    print("python baseline (20 s load):", json.dumps({k: py_baseline().get(k) for k in ("rps", "p99_ms", "errors", "cpu_s_per_1k_req")}),
+          flush=True)
     done: dict = {}
     runs = RESULTS / "runs.jsonl"
     if args.resume and runs.exists():

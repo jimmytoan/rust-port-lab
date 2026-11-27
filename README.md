@@ -9,10 +9,10 @@ Anthropic reports porting its Messages API from Python to Rust with Claude writi
 | Path | What |
 |---|---|
 | `app/` | The "shopfront" service from `agent-oncall-showdown`, copied unchanged (FastAPI + Postgres + Redis + worker), and a compose file with a slot (`api-cand`) for the candidate port. |
-| `corpus/build.py` | Builds the dev corpus (`corpus/dev.jsonl`, 33 cases) and the hidden holdout (`holdout/holdout.jsonl`, 32 cases): sampled shop traffic plus targeted cases for every route, bad input, missing ids, concurrency, and fault states (Postgres down, pool exhausted, Redis down, Redis errors, receipts volume full). |
+| `corpus/build.py` | Builds the dev corpus (`corpus/dev.jsonl`, 33 cases) and the hidden holdout (`holdout/holdout.jsonl`, 35 cases; the last two, marked `v2`, were added after the pilot and before the full run): sampled shop traffic plus targeted cases for every route, bad input, missing ids, concurrency, and fault states (Postgres down, pool exhausted, Redis down, Redis errors, receipts volume full). |
 | `oracle/` | The differential harness: replays a corpus against Python and the candidate from identical state, normalises with the rules in [`oracle/RULES.md`](oracle/RULES.md), and reports diffs by class (status, body, headers, side effects, transport). `oracle/selftest.py` proves it: Python-vs-Python = 0 diffs, and planted bugs are caught. |
 | `skills/port-with-oracle/SKILL.md` | A reusable porting skill (Agent Skills format; works in Claude Code). Language-agnostic. |
-| `harness/run.py` | Runs the arms with the Claude Agent SDK: A plain, B + oracle tool, C + oracle + skill. One record per run in `results/runs.jsonl`, `--resume`. |
+| `harness/run.py` | Runs the arms with the Claude Agent SDK: A plain, A2 + corpus files (no runner), B + oracle tool, C + oracle + skill, D + a load-test tool. Grades each port on the holdout, the dev corpus, the original compose healthcheck, and a 20 s load gate against Python. One record per run in `results/runs.jsonl`, `--resume`. |
 | `harness/report.py` | Summary table; excludes and counts provider errors. |
 | `loadtest/` | Closed-loop load with the shop's traffic mix; CPU seconds per 1k requests, p50/p99, memory, image size, cold start, under equal container limits. |
 
@@ -25,6 +25,8 @@ uv run python corpus/build.py
 uv run python -m oracle.selftest
 uv run python -m harness.run --arms A,B,C --model claude-sonnet-5-5 --tag pilot
 uv run python -m harness.report --tag pilot
+uv run python -m harness.run --arms A,A2,B,C,D --repeat 5 --tag full --resume
+uv run python -m harness.report --tag full
 ```
 
 Rust is never installed on the host: agents build inside the official `rust:1.100.0-bookworm` image, and the graded image is whatever the agent's `Dockerfile` builds.

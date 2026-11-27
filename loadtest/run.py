@@ -51,29 +51,30 @@ def mem_bytes(container: str) -> int:
     return 0
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", choices=["py1", "pyN", "cand"], required=True)
-    ap.add_argument("--image")
-    ap.add_argument("--label", default="")
-    ap.add_argument("--duration", type=int, default=60)
-    ap.add_argument("--conc", type=int, default=16, help="connections per load process")
-    ap.add_argument("--procs", type=int, default=4)
-    args = ap.parse_args()
+HEALTHCHECK = ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
 
+
+def measure(variant: str, image: str | None = None, duration: int = 60, label: str = "", conc: int = 16, procs: int = 4,
+            healthcheck: bool = False, record: bool = True, restore: bool = True) -> dict:
+    """One load measurement. variant py1 | pyN | cand. Returns the record (also appended to results/load.jsonl if record)."""
+    import os
     stack.sh(["docker", "build", "-q", "-t", "rustport-loadgen", str(stack.ROOT / "loadtest")])
     env = {"API_CPUS": CPUS, "API_MEM": MEM, "PY_WORKERS": "1"}
-    if args.variant == "pyN":
+    if variant == "pyN":
         env["PY_WORKERS"] = str(int(float(CPUS)))
-    target = "py" if args.variant.startswith("py") else "cand"
-    image = args.image if target == "cand" else "rustport-api-py"
-    import os
+    target = "py" if variant.startswith("py") else "cand"
+    image = image if target == "cand" else "rustport-api-py"
     os.environ.update(env)
     stack.reset_state()
     cold = stack.start_target(target, image if target == "cand" else None)
     container = "rustport-api-py-1" if target == "py" else "rustport-api-cand-1"
+    hc = None
+    if healthcheck:  # the original compose healthcheck, run inside the container exactly as compose would
+        r = subprocess.run(["docker", "exec", container, *HEALTHCHECK], capture_output=True, text=True, timeout=30)
+        hc = {"ok": r.returncode == 0, "exit": r.returncode, "out": (r.stdout + r.stderr)[-300:]}
     if target == "cand":
         stack.compose("stop", "api-py")  # keep the idle oracle service from sharing the box during the measurement
+        stack.FAULTED["on"] = True
     peak = [0]
     stop = threading.Event()
 
@@ -88,28 +89,46 @@ def main() -> None:
     host = "api-py" if target == "py" else "api-cand"
     warm = 5
     r = subprocess.run(["docker", "run", "--rm", "--network", "rustport_default", "--cpus", "4",
-                        "-e", f"TARGET=http://{host}:8000", "-e", f"CONC={args.conc}", "-e", f"PROCS={args.procs}",
-                        "-e", f"DURATION={args.duration}", "-e", f"WARMUP={warm}", "rustport-loadgen"],
-                       capture_output=True, text=True, timeout=args.duration + 120)
+                        "-e", f"TARGET=http://{host}:8000", "-e", f"CONC={conc}", "-e", f"PROCS={procs}",
+                        "-e", f"DURATION={duration}", "-e", f"WARMUP={warm}", "rustport-loadgen"],
+                       capture_output=True, text=True, timeout=duration + 120)
     c1 = cpu_ns(container)
     stop.set()
     th.join(3)
     load = json.loads(r.stdout.strip().splitlines()[-1])
     cpu_s = (c1 - c0) / 1e9
-    total_req = load["requests"] * (args.duration + warm) / args.duration  # CPU window includes warm-up
+    total_req = max(load["requests"] * (duration + warm) / duration, 1)  # CPU window includes warm-up
     size = int(stack.sh(["docker", "image", "inspect", image, "--format", "{{.Size}}"]).stdout.strip())
-    rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "variant": args.variant, "label": args.label,
+    rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "variant": variant, "label": label,
            "image": image, "api_cpus": CPUS, "api_mem": MEM, "py_workers": env["PY_WORKERS"] if target == "py" else None,
            **load, "cpu_s": round(cpu_s, 2), "cpu_s_per_1k_req": round(cpu_s / total_req * 1000, 3),
            "peak_mem_mb": round(peak[0] / 2 ** 20, 1), "image_mb": round(size / 1e6, 1), "cold_start_ms": cold}
-    print(json.dumps(rec))
-    with (stack.ROOT / "results" / "load.jsonl").open("a") as fh:
-        fh.write(json.dumps(rec) + "\n")
-    stack.stop_target("cand", image if target == "cand" else None)
+    if hc is not None:
+        rec["healthcheck"] = hc
+    if record:
+        with (stack.ROOT / "results" / "load.jsonl").open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    if target == "cand":
+        stack.stop_target("cand", image)
     os.environ["PY_WORKERS"] = "1"
     stack.FAULTED["on"] = True
-    stack.reset_state()
-    stack.start_target("py", None)
+    if restore:
+        stack.reset_state()
+        stack.start_target("py", None)
+    return rec
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--variant", choices=["py1", "pyN", "cand"], required=True)
+    ap.add_argument("--image")
+    ap.add_argument("--label", default="")
+    ap.add_argument("--duration", type=int, default=60)
+    ap.add_argument("--conc", type=int, default=16, help="connections per load process")
+    ap.add_argument("--procs", type=int, default=4)
+    args = ap.parse_args()
+    rec = measure(args.variant, args.image, args.duration, args.label, args.conc, args.procs, healthcheck=args.variant == "cand")
+    print(json.dumps(rec))
 
 
 if __name__ == "__main__":

@@ -206,6 +206,15 @@ def holdout_cases() -> list[dict]:
         {"id": "ho-cart-concurrent-same-product", "group": "concurrency", "unordered": True, "steps": [
             {"concurrent": [{"method": "POST", "path": "/cart/vic", "json": {"product_id": 1, "qty": 1}} for _ in range(8)]},
             R("GET", "/cart/vic")]},
+        # --- holdout v2: added after the pilot, before any full-run trial (see PLAN.md) ---
+        {"id": "ho-products-sparse-category", "group": "products", "novel": True, "v2": True, "steps": [
+            {"do": "sql", "q": "INSERT INTO products (id, name, category, price, description) VALUES "
+                               "(2000101, 'sparse a', 'cat-sparse', 100.00, 'x'), (2000102, 'sparse b', 'cat-sparse', 2.00, 'x'), "
+                               "(2000103, 'sparse c', 'cat-sparse', 10.00, 'x'), (2000104, 'sparse d', 'cat-sparse', 9.50, 'x')"},
+            R("GET", "/products?category=cat-sparse"), R("GET", "/products/2000101")],
+         "finally": [{"do": "sql", "q": "DELETE FROM products WHERE id BETWEEN 2000101 AND 2000104"}]},
+        {"id": "ho-head-requests", "group": "basic", "novel": True, "v2": True, "steps": [
+            R("HEAD", "/health"), R("HEAD", "/products/3"), R("HEAD", "/orders/zz/receipt")]},
     ]
     return c
 

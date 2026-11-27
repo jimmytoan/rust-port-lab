@@ -1,5 +1,5 @@
 {
- "ts": "2026-11-27 01:49:56",
+ "ts": "2026-11-27 09:36:52",
  "pvp": {
   "dev": {
    "cases": 33,
@@ -13,10 +13,10 @@
     "transport": 0,
     "harness": 0
    },
-   "seconds": 167
+   "seconds": 162
   },
   "holdout": {
-   "cases": 33,
+   "cases": 35,
    "cases_differing": 0,
    "diffs": 0,
    "by_class": {
@@ -27,7 +27,7 @@
     "transport": 0,
     "harness": 0
    },
-   "seconds": 185
+   "seconds": 184
   }
  },
  "mutants": [
@@ -340,6 +340,39 @@
     },
     "cases": [
      "ho-order-numeric-user-queued"
+    ]
+   },
+   "caught": true,
+   "silent_on_dev": true
+  },
+  {
+   "name": "order-by-text",
+   "kind": "sort on text cast (only prices >= 10)",
+   "expected_catch": "holdout",
+   "dev": {
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": []
+   },
+   "holdout": {
+    "diffs": 1,
+    "by_class": {
+     "status": 0,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    },
+    "cases": [
+     "ho-products-sparse-category"
     ]
    },
    "caught": true,

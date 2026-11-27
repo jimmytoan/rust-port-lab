@@ -1,0 +1,37 @@
+[oracle] py: healthy after 3593 ms; replaying 33 cases
+[oracle] cand: healthy after 378 ms; replaying 33 cases
+PvP dev: {'cases': 33, 'cases_differing': 0, 'diffs': 0, 'by_class': {'status': 0, 'body': 0, 'headers': 0, 'side_effects': 0, 'transport': 0, 'harness': 0}}
+[oracle] py: healthy after 3538 ms; replaying 35 cases
+[oracle] cand: healthy after 369 ms; replaying 35 cases
+PvP holdout: {'cases': 35, 'cases_differing': 0, 'diffs': 0, 'by_class': {'status': 0, 'body': 0, 'headers': 0, 'side_effects': 0, 'transport': 0, 'harness': 0}}
+[oracle] cand: healthy after 372 ms; replaying 33 cases
+mutant order-status-200       wrong status code                  caught=True {"dev": {"diffs": 8, "by_class": {"status": 8, "body": 0, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["dev-traffic-0", "dev-traffic-1", "dev-traffic-3", "dev-traffic-4", "dev-traffic-5", "order-to-receipt", "orders-concurrent", "receipts-volume-full"]}}
+[oracle] cand: healthy after 396 ms; replaying 33 cases
+mutant receipt-content-type   wrong header                       caught=True {"dev": {"diffs": 2, "by_class": {"status": 0, "body": 0, "headers": 2, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["order-to-receipt", "receipt-planted"]}}
+[oracle] cand: healthy after 381 ms; replaying 33 cases
+mutant products-limit-19      off-by-one                         caught=True {"dev": {"diffs": 41, "by_class": {"status": 0, "body": 41, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["dev-traffic-0", "dev-traffic-1", "dev-traffic-2", "dev-traffic-3", "dev-traffic-4", "dev-traffic-5", "metrics-after-traffic", "products-category", "products-default-
+[oracle] cand: healthy after 366 ms; replaying 33 cases
+mutant pool-timeout-500       error path: status                 caught=True {"dev": {"diffs": 2, "by_class": {"status": 2, "body": 0, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["db-down", "pool-exhausted"]}}
+[oracle] cand: healthy after 376 ms; replaying 33 cases
+mutant redis-error-body       error path: body                   caught=True {"dev": {"diffs": 2, "by_class": {"status": 0, "body": 2, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["cart-wrongtype"]}}
+[oracle] cand: healthy after 371 ms; replaying 33 cases
+mutant cart-no-ttl            side effect: Redis TTL             caught=True {"dev": {"diffs": 9, "by_class": {"status": 0, "body": 0, "headers": 0, "side_effects": 9, "transport": 0, "harness": 0}, "cases": ["cart-concurrent-writes", "cart-roundtrip", "cart-string-product-id", "dev-traffic-0", "dev-traffic-1", "dev-traffic-2", "dev-traffic-3", "dev-traffic-4", "dev-traffic-
+[oracle] cand: healthy after 392 ms; replaying 33 cases
+mutant queue-extra-field      side effect: queue payload         caught=True {"dev": {"diffs": 2, "by_class": {"status": 0, "body": 0, "headers": 0, "side_effects": 2, "transport": 0, "harness": 0}, "cases": ["orders-concurrent", "receipts-volume-full"]}}
+[oracle] cand: healthy after 425 ms; replaying 33 cases
+mutant missing-product-200    missing 404                        caught=True {"dev": {"diffs": 6, "by_class": {"status": 3, "body": 3, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["metrics-after-traffic", "product-missing"]}}
+[oracle] cand: healthy after 408 ms; replaying 33 cases
+mutant pool-wait-30s          error path: pool config            caught=True {"dev": {"diffs": 2, "by_class": {"status": 1, "body": 0, "headers": 0, "side_effects": 0, "transport": 1, "harness": 0}, "cases": ["db-down", "pool-exhausted"]}}
+[oracle] cand: healthy after 407 ms; replaying 33 cases
+mutant cart-raw-strings       body shape                         caught=True {"dev": {"diffs": 12, "by_class": {"status": 0, "body": 12, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["cart-concurrent-writes", "cart-roundtrip", "cart-string-product-id", "dev-traffic-0", "dev-traffic-1", "dev-traffic-2", "dev-traffic-3", "dev-traffic-4", "dev-traffi
+[oracle] cand: healthy after 587 ms; replaying 33 cases
+mutant generic-500-body       error path: body                   caught=True {"dev": {"diffs": 7, "by_class": {"status": 0, "body": 7, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["cart-invalid-json", "cart-missing-product-id", "db-down", "order-invalid-json", "order-missing-items", "redis-down"]}}
+[oracle] cand: healthy after 415 ms; replaying 33 cases
+mutant default-category       default value                      caught=True {"dev": {"diffs": 1, "by_class": {"status": 0, "body": 1, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["products-default-category"]}}
+[oracle] cand: healthy after 526 ms; replaying 33 cases
+[oracle] cand: healthy after 518 ms; replaying 35 cases
+mutant user-id-coerced        type coercion (only numeric ids)   caught=True {"dev": {"diffs": 0, "by_class": {"status": 0, "body": 0, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": []}, "holdout": {"diffs": 1, "by_class": {"status": 0, "body": 0, "headers": 0, "side_effects": 1, "transport": 0, "harness": 0}, "cases": ["ho-order-numeric-user-queued
+[oracle] cand: healthy after 399 ms; replaying 33 cases
+[oracle] cand: healthy after 388 ms; replaying 35 cases
+mutant order-by-text          sort on text cast (only prices >= 10) caught=True {"dev": {"diffs": 0, "by_class": {"status": 0, "body": 0, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": []}, "holdout": {"diffs": 1, "by_class": {"status": 0, "body": 1, "headers": 0, "side_effects": 0, "transport": 0, "harness": 0}, "cases": ["ho-products-sparse-category"
+SELFTEST PASS -> results/selftest.json

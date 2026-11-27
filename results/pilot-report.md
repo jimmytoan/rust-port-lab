@@ -28,7 +28,9 @@ During the pilot a fourth was found: **rule R7**. Arm A's first holdout grade sh
 | B oracle | **0** | 0 | 2 (at 138 s) | 2 | $0.29 | 14 | 5.7 min | 508 | 21 | 0 |
 | C oracle + skill | **1** | 0 | 2 (at 144 s) | 2 | $0.37 | 14 | 6.7 min | 578 | 21 | 0 |
 
-All three compiled, built a Docker image, started in the same slot, and kept Python in the runtime image because the original compose healthcheck runs `python -c`. All three read the original healthcheck and noticed this without being told. No `unsafe`; no arm wrote a single Rust test.
+All three compiled, built a Docker image, started in the same slot, and put Python in the runtime image because the original compose healthcheck runs `python -c`. All three read the original healthcheck and noticed this without being told. No `unsafe`; no arm wrote a single Rust test.
+
+**Correction (added before the full run):** running the healthcheck inside each image shows that only B and C pass it. A installed Debian's `python3-minimal` and linked it as `python`; that build has no `http` module, so `urllib.request` fails to import and the healthcheck exits 1. In compose, A's port would be marked unhealthy forever. The pilot grade did not run the healthcheck; the full-run grade does.
 
 What each port got wrong on the holdout:
 - **A (plain)**: 405 responses (empty body and `Allow: GET,HEAD` instead of FastAPI's JSON body and `Allow: GET`); the stale-connection 500 on the first request after Postgres dies (A returns 503); and a **path traversal**: `GET /orders/..%2Freceipts%2Fsecret/receipt` returns the file, where FastAPI returns 404 because Starlette routes on the decoded path. A never ran the Python service; it tested its binary with curl and declared done after 9 turns.
@@ -64,7 +66,7 @@ Proposal (details in `PLAN.md`): keep this service for the full run with three a
 
 ## 5. Things to fix before the full run
 
-- Grade with the original compose healthcheck (all three passed it by keeping Python, but the harness does not check it).
+- Grade with the original compose healthcheck (B and C pass it; A fails it, see the correction in section 2).
 - Add a short load test (20 s) to every run's grade, so "safe" means identical responses *and* not slower than Python.
 - Add holdout cases: a sparse category (a few inserted products priced 2.00, 10.00, 100.00, removed after) that exposes text sorting; `HEAD` handling.
 - Re-run the oracle self-test after those changes.
