@@ -433,6 +433,7 @@ async def main() -> None:
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--resume", action="store_true", help="skip cells this tag already has (errored runs don't count)")
     ap.add_argument("--max-usd", type=float, help="per-run budget override")
+    ap.add_argument("--stop-usd", type=float, default=20.0, help="stop before a run once this tag's spend passes this")
     args = ap.parse_args()
     if args.max_usd:
         LIMITS["max_usd"] = args.max_usd
@@ -446,14 +447,25 @@ async def main() -> None:
             r = json.loads(line)
             if r["tag"] == args.tag and r["agent"]["stopped_by"] != "error":
                 done[(r["arm"], r["model"])] = done.get((r["arm"], r["model"]), 0) + 1
+    fails = 0
     for trial in range(args.repeat):
         for arm in args.arms.split(","):
             if done.get((arm, args.model), 0) > trial:
                 continue
+            spent = sum((json.loads(l)["agent"]["cost_usd"] or 0) for l in runs.read_text().splitlines()
+                        if json.loads(l)["tag"] == args.tag) if runs.exists() else 0
+            if spent > args.stop_usd:
+                print(f"STOP: spend for tag {args.tag} is ${spent:.2f} > ${args.stop_usd}", flush=True)
+                return
             try:
-                await one_run(arm, args.model, args.tag)
+                rec = await one_run(arm, args.model, args.tag)
+                fails = fails + 1 if rec["agent"]["stopped_by"] == "error" else 0
             except Exception as exc:
+                fails += 1
                 print(f"    SETUP FAILED: {type(exc).__name__}: {str(exc)[:400]}", flush=True)
+            if fails > 2:
+                print("STOP: more than two runs in a row failed on errors", flush=True)
+                return
 
 
 if __name__ == "__main__":
