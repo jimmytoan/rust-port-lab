@@ -1,0 +1,219 @@
+{
+ "run_id": "20261127-114946-B-967d",
+ "ts": "2026-11-27T04:02:05+00:00",
+ "tag": "full",
+ "arm": "B",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 488.3,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.29935399999999995,
+  "turns": 22,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 32,
+  "output_tokens": 17575,
+  "cache_read_tokens": 356400,
+  "cache_write_tokens": 35160,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 32,
+    "outputTokens": 17575,
+    "cacheReadInputTokens": 356400,
+    "cacheCreationInputTokens": 35160,
+    "webSearchRequests": 0,
+    "costUSD": 0.29935399999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 7607,
+    "cacheCreationEphemeral5mInputTokens": 35160,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 7,
+  "write": 3,
+  "edit": 6,
+  "read": 1,
+  "oracle": 4
+ },
+ "oracle_calls": [
+  {
+   "t": 132,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 2,
+    "diffs": 3,
+    "by_class": {
+     "status": 1,
+     "body": 1,
+     "headers": 1,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "db-down",
+    "method-not-allowed"
+   ]
+  },
+  {
+   "t": 257,
+   "builds": false
+  },
+  {
+   "t": 276,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 1,
+    "diffs": 2,
+    "by_class": {
+     "status": 1,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "db-down"
+   ]
+  },
+  {
+   "t": 384,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [],
+ "first_oracle": {
+  "t": 132,
+  "cases": [
+   "db-down",
+   "method-not-allowed"
+  ],
+  "cases_differing": 2,
+  "diffs": 3,
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 25.7,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 380,
+   "unsafe": 0,
+   "unwrap": 20,
+   "expect": 5,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 125.4,
+  "holdout": {
+   "cases": [
+    "ho-product-huge-id"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 1,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 243
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 144
+  },
+  "healthcheck": {
+   "ok": false,
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/urllib/request.py\", line 88, in <module>\n    import http.client\nModuleNotFoundError: No module named 'http'\n"
+  },
+  "load": {
+   "rps": 32.1,
+   "p50_ms": 2996.5,
+   "p99_ms": 4188.2,
+   "errors": 140,
+   "requests": 642,
+   "cpu_s_per_1k_req": 0.189,
+   "peak_mem_mb": 5.2,
+   "cold_start_ms": 155
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": false,
+   "rps_ratio": 0.036,
+   "extra_5xx": 140
+  }
+ }
+}

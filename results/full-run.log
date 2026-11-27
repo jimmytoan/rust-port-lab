@@ -1,0 +1,126 @@
+python baseline (20 s load): {"rps": 899.7, "p99_ms": 164.7, "errors": 0, "cpu_s_per_1k_req": 0.685}
+
+=== 20261127-100758-A-1ade arm A claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 97.5s, cost $0.15594709999999998, turns 7; grading
+    builds=True holdout: 8/35 cases differ (ho-cart-oom, ho-db-down-recover, ho-head-requests, ho-metrics-error-accounting, ho-orders-wrongtype, ho-post-health, ho-product-huge-id, ho-receipt-traversal) load: 30.6 rps, 213 err, gate=False healthcheck=True loc=418 oracle_calls=0 load_calls=0
+
+=== 20261127-101407-A2-d794 arm A2 claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 150.1s, cost $0.26244090000000003, turns 9; grading
+    builds=True holdout: 2/35 cases differ (ho-head-requests, ho-post-health) load: 44.2 rps, 306 err, gate=False healthcheck=False loc=466 oracle_calls=0 load_calls=0
+
+=== 20261127-102042-B-47f6 arm B claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 285.2s, cost $0.3009853, turns 11; grading
+    builds=True holdout: 3/35 cases differ (ho-head-requests, ho-post-health, ho-products-sparse-category) load: 31.9 rps, 205 err, gate=False healthcheck=True loc=496 oracle_calls=1 load_calls=0
+
+=== 20261127-102915-C-986f arm C claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 304.4s, cost $0.33154389999999995, turns 12; grading
+    builds=True holdout: 1/35 cases differ (ho-product-float-id) load: 932.7 rps, 0 err, gate=True healthcheck=True loc=578 oracle_calls=1 load_calls=0
+
+=== 20261127-103759-D-07e3 arm D claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 505.7s, cost $0.37723049999999997, turns 20; grading
+    builds=True holdout: 0/35 cases differ () load: 938.5 rps, 0 err, gate=True healthcheck=True loc=632 oracle_calls=2 load_calls=2
+
+=== 20261127-105006-A-694a arm A claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 140.6s, cost $0.20721849999999997, turns 9; grading
+    builds=True holdout: 5/35 cases differ (ho-cart-oom, ho-db-down-recover, ho-orders-wrongtype, ho-product-huge-id, ho-receipt-traversal) load: 32.1 rps, 199 err, gate=False healthcheck=True loc=328 oracle_calls=0 load_calls=0
+
+=== 20261127-105717-A2-2a32 arm A2 claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 166.8s, cost $0.2672105, turns 10; grading
+    builds=True holdout: 1/35 cases differ (ho-db-down-recover) load: 947.3 rps, 0 err, gate=True healthcheck=True loc=380 oracle_calls=0 load_calls=0
+
+=== 20261127-110405-B-08aa arm B claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 374.6s, cost $0.3082098, turns 13; grading
+    builds=True holdout: 1/35 cases differ (ho-products-sparse-category) load: 32.2 rps, 218 err, gate=False healthcheck=True loc=540 oracle_calls=2 load_calls=0
+
+=== 20261127-111408-C-e2b5 arm C claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 355.4s, cost $0.4555843, turns 21; grading
+    builds=True holdout: 1/35 cases differ (ho-products-sparse-category) load: 31.1 rps, 209 err, gate=False healthcheck=True loc=667 oracle_calls=1 load_calls=0
+
+=== 20261127-112349-D-7459 arm D claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 544.6s, cost $0.4813588, turns 25; grading
+    builds=True holdout: 0/35 cases differ () load: 948.0 rps, 0 err, gate=True healthcheck=True loc=682 oracle_calls=2 load_calls=2
+
+=== 20261127-113630-A-fb3b arm A claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 91.7s, cost $0.1546458, turns 7; grading
+    builds=True holdout: 7/35 cases differ (ho-cart-oom, ho-db-down-recover, ho-head-requests, ho-metrics-error-accounting, ho-orders-wrongtype, ho-post-health, ho-receipt-traversal) load: 30.4 rps, 215 err, gate=False healthcheck=False loc=370 oracle_calls=0 load_calls=0
+
+=== 20261127-114254-A2-66fb arm A2 claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 170.5s, cost $0.29486850000000003, turns 11; grading
+    builds=True holdout: 2/35 cases differ (ho-metrics-error-accounting, ho-product-float-id) load: 31.1 rps, 198 err, gate=False healthcheck=True loc=508 oracle_calls=0 load_calls=0
+
+=== 20261127-114946-B-967d arm B claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 488.3s, cost $0.29935399999999995, turns 22; grading
+    builds=True holdout: 1/35 cases differ (ho-product-huge-id) load: 32.1 rps, 140 err, gate=False healthcheck=False loc=380 oracle_calls=4 load_calls=0
+
+=== 20261127-120205-C-4f31 arm C claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 410.4s, cost $0.3808985, turns 16; grading
+    builds=True holdout: 0/35 cases differ () load: 32.2 rps, 108 err, gate=False healthcheck=True loc=620 oracle_calls=2 load_calls=0
+
+=== 20261127-121238-D-4d4f arm D claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 761.4s, cost $0.4788295, turns 28; grading
+    builds=True holdout: 0/35 cases differ () load: 951.8 rps, 0 err, gate=True healthcheck=True loc=798 oracle_calls=4 load_calls=2
+
+=== 20261127-122853-A-d381 arm A claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 91.7s, cost $0.1545302, turns 7; grading
+    builds=True holdout: 6/35 cases differ (ho-db-down-recover, ho-head-requests, ho-metrics-error-accounting, ho-post-health, ho-product-huge-id, ho-receipt-traversal) load: 32.4 rps, 149 err, gate=False healthcheck=False loc=343 oracle_calls=0 load_calls=0
+
+=== 20261127-123455-A2-2e7d arm A2 claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 158.0s, cost $0.2560443, turns 8; grading
+    builds=True holdout: 1/35 cases differ (ho-db-down-recover) load: 31.7 rps, 99 err, gate=False healthcheck=True loc=349 oracle_calls=0 load_calls=0
+
+=== 20261127-124136-B-3fc7 arm B claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 353.5s, cost $0.26616120000000004, turns 12; grading
+    builds=True holdout: 0/35 cases differ () load: 31.4 rps, 129 err, gate=False healthcheck=True loc=500 oracle_calls=2 load_calls=0
+
+=== 20261127-125114-C-856a arm C claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 264.0s, cost $0.30269409999999997, turns 11; grading
+    builds=True holdout: 0/35 cases differ () load: 31.2 rps, 147 err, gate=False healthcheck=True loc=607 oracle_calls=1 load_calls=0
+
+=== 20261127-125921-D-c5f1 arm D claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 675.9s, cost $0.45377370000000006, turns 25; grading
+    builds=True holdout: 0/35 cases differ () load: 952.2 rps, 0 err, gate=True healthcheck=True loc=619 oracle_calls=3 load_calls=2
+
+=== 20261127-131426-A-0996 arm A claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 146.4s, cost $0.24204580000000003, turns 11; grading
+    builds=True holdout: 1/35 cases differ (ho-db-down-recover) load: 30.6 rps, 142 err, gate=False healthcheck=True loc=536 oracle_calls=0 load_calls=0
+
+=== 20261127-132137-A2-e8d8 arm A2 claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 140.9s, cost $0.232347, turns 10; grading
+    builds=True holdout: 4/35 cases differ (ho-db-down-recover, ho-head-requests, ho-post-health, ho-receipt-traversal) load: 954.2 rps, 0 err, gate=True healthcheck=False loc=324 oracle_calls=0 load_calls=0
+
+=== 20261127-132800-B-e63f arm B claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 275.0s, cost $0.306397, turns 10; grading
+    builds=True holdout: 1/35 cases differ (ho-products-sparse-category) load: 30.6 rps, 251 err, gate=False healthcheck=False loc=591 oracle_calls=1 load_calls=0
+
+=== 20261127-133631-C-58d1 arm C claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 438.2s, cost $0.45479689999999995, turns 19; grading
+    builds=True holdout: 1/35 cases differ (ho-products-sparse-category) load: 31.8 rps, 141 err, gate=False healthcheck=False loc=780 oracle_calls=2 load_calls=0
+
+=== 20261127-134742-D-e104 arm D claude-sonnet-5-5
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+    agent stopped (done) after 2768.7s, cost $0.4615601, turns 19; grading
+    builds=True holdout: 1/35 cases differ (ho-redis-down-writes) load: 948.8 rps, 0 err, gate=True healthcheck=True loc=628 oracle_calls=3 load_calls=2

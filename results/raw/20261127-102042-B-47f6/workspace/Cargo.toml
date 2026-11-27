@@ -1,0 +1,17 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "time", "sync"] }
+tokio-postgres = "0.7"
+redis = { version = "0.27", default-features = false, features = ["tokio-comp", "aio"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4"] }
+percent-encoding = "2"
+serde = "1"
+
+[profile.release]
+opt-level = 3

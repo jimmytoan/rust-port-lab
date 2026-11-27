@@ -1,0 +1,21 @@
+[package]
+name = "shopfront-api"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "api"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio-postgres = "0.7"
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+percent-encoding = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

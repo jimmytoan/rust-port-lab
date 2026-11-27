@@ -1,0 +1,172 @@
+{
+ "run_id": "20261127-132800-B-e63f",
+ "ts": "2026-11-27T05:36:31+00:00",
+ "tag": "full",
+ "arm": "B",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 275.0,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.306397,
+  "turns": 10,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 14,
+  "output_tokens": 20884,
+  "cache_read_tokens": 114990,
+  "cache_write_tokens": 34412,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 20884,
+    "cacheReadInputTokens": 114990,
+    "cacheCreationInputTokens": 34412,
+    "webSearchRequests": 0,
+    "costUSD": 0.306397,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 10442,
+    "cacheCreationEphemeral5mInputTokens": 34412,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 4,
+  "write": 3,
+  "edit": 0,
+  "read": 1,
+  "oracle": 1
+ },
+ "oracle_calls": [
+  {
+   "t": 162,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [],
+ "first_oracle": {
+  "t": 162,
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": 0,
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 3.4,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 591,
+   "unsafe": 0,
+   "unwrap": 13,
+   "expect": 1,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "form_urlencoded",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 104.6,
+  "holdout": {
+   "cases": [
+    "ho-products-sparse-category"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 0,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 279
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 171
+  },
+  "healthcheck": {
+   "ok": false,
+   "exit": 127,
+   "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"python\": executable file not found in $PATH\n"
+  },
+  "load": {
+   "rps": 30.6,
+   "p50_ms": 3002.4,
+   "p99_ms": 4890.3,
+   "errors": 251,
+   "requests": 612,
+   "cpu_s_per_1k_req": 0.167,
+   "peak_mem_mb": 5.1,
+   "cold_start_ms": 147
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": false,
+   "rps_ratio": 0.034,
+   "extra_5xx": 251
+  }
+ }
+}

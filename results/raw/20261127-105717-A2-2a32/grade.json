@@ -1,0 +1,182 @@
+{
+ "builds": true,
+ "build_s": 19.4,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 380,
+  "unsafe": 0,
+  "unwrap": 16,
+  "expect": 0,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 104.6,
+ "holdout": {
+  "cases": [
+   "ho-db-down-recover"
+  ],
+  "cases_differing": 1,
+  "diffs": [
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    },
+    "got": {
+     "products": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 2,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 152
+ },
+ "dev": {
+  "cases": [
+   "db-down",
+   "method-not-allowed"
+  ],
+  "cases_differing": 2,
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,POST"
+    }
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 148
+ },
+ "healthcheck": {
+  "ok": true,
+  "exit": 0,
+  "out": ""
+ },
+ "load": {
+  "rps": 947.3,
+  "p50_ms": 60.0,
+  "p99_ms": 164.4,
+  "errors": 0,
+  "requests": 18946,
+  "cpu_s_per_1k_req": 0.136,
+  "peak_mem_mb": 6.9,
+  "cold_start_ms": 161
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": true,
+  "rps_ratio": 1.053,
+  "extra_5xx": 0
+ }
+}

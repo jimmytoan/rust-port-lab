@@ -1,0 +1,39 @@
+[["py1", null, "final-py1"], ["pyN", null, "final-pyN"], ["cand", "rp-cand-20261127-131426-a-0996-fixed", "final-A-0996-handfixed"], ["cand", "rp-cand-20261127-105717-a2-2a32", "final-A2-2a32"], ["cand", "rp-cand-20261127-124136-b-3fc7-fixed", "final-B-3fc7-handfixed"], ["cand", "rp-cand-20261127-120205-c-4f31-fixed", "final-C-4f31-handfixed"], ["cand", "rp-cand-20261127-103759-d-07e3", "final-D-07e3"]]
+{"rep": 0, "label": "final-py1", "rps": 900.2, "p50_ms": 77.5, "p99_ms": 168.3, "errors": 0, "cpu_s_per_1k_req": 0.732, "peak_mem_mb": 89.4, "cold_start_ms": 3553, "image_mb": 184.2}
+{"rep": 0, "label": "final-pyN", "rps": 950.5, "p50_ms": 61.3, "p99_ms": 156.0, "errors": 0, "cpu_s_per_1k_req": 0.727, "peak_mem_mb": 143.2, "cold_start_ms": 3543, "image_mb": 184.2}
+{"rep": 0, "label": "final-A-0996-handfixed", "rps": 951.0, "p50_ms": 61.1, "p99_ms": 162.7, "errors": 0, "cpu_s_per_1k_req": 0.158, "peak_mem_mb": 7.5, "cold_start_ms": 246, "image_mb": 105.1}
+{"rep": 0, "label": "final-A2-2a32", "rps": 940.6, "p50_ms": 60.6, "p99_ms": 169.0, "errors": 0, "cpu_s_per_1k_req": 0.143, "peak_mem_mb": 10.5, "cold_start_ms": 141, "image_mb": 104.6}
+{"rep": 0, "label": "final-B-3fc7-handfixed", "rps": 961.6, "p50_ms": 63.0, "p99_ms": 159.4, "errors": 0, "cpu_s_per_1k_req": 0.274, "peak_mem_mb": 13.4, "cold_start_ms": 155, "image_mb": 104.6}
+{"rep": 0, "label": "final-C-4f31-handfixed", "rps": 957.6, "p50_ms": 60.4, "p99_ms": 163.2, "errors": 0, "cpu_s_per_1k_req": 0.141, "peak_mem_mb": 7.3, "cold_start_ms": 132, "image_mb": 147.5}
+{"rep": 0, "label": "final-D-07e3", "rps": 955.9, "p50_ms": 62.5, "p99_ms": 161.8, "errors": 0, "cpu_s_per_1k_req": 0.138, "peak_mem_mb": 8.3, "cold_start_ms": 148, "image_mb": 104.4}
+{"rep": 1, "label": "final-py1", "rps": 903.2, "p50_ms": 77.8, "p99_ms": 165.8, "errors": 0, "cpu_s_per_1k_req": 0.734, "peak_mem_mb": 80.5, "cold_start_ms": 3563, "image_mb": 184.2}
+{"rep": 1, "label": "final-pyN", "rps": 1280.0, "p50_ms": 42.9, "p99_ms": 103.8, "errors": 0, "cpu_s_per_1k_req": 0.699, "peak_mem_mb": 159.2, "cold_start_ms": 3654, "image_mb": 184.2}
+{"rep": 1, "label": "final-A-0996-handfixed", "rps": 943.1, "p50_ms": 62.4, "p99_ms": 182.3, "errors": 0, "cpu_s_per_1k_req": 0.174, "peak_mem_mb": 6.9, "cold_start_ms": 163, "image_mb": 105.1}
+{"rep": 1, "label": "final-A2-2a32", "rps": 905.4, "p50_ms": 65.3, "p99_ms": 208.5, "errors": 0, "cpu_s_per_1k_req": 0.213, "peak_mem_mb": 7.0, "cold_start_ms": 147, "image_mb": 104.6}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jimmynguyen/git/me/rust-port-lab/loadtest/final.py", line 72, in <module>
+    main()
+  File "/Users/jimmynguyen/git/me/rust-port-lab/loadtest/final.py", line 65, in main
+    rec = measure(variant, img, args.duration, label, healthcheck=variant == "cand")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jimmynguyen/git/me/rust-port-lab/loadtest/run.py", line 61, in measure
+    stack.sh(["docker", "build", "-q", "-t", "rustport-loadgen", str(stack.ROOT / "loadtest")])
+  File "/Users/jimmynguyen/git/me/rust-port-lab/oracle/stack.py", line 28, in sh
+    return subprocess.run(cmd, env=full_env, check=check, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jimmynguyen/.local/share/uv/python/cpython-3.12.9-macos-aarch64-none/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'build', '-q', '-t', 'rustport-loadgen', '/Users/jimmynguyen/git/me/rust-port-lab/loadtest']' returned non-zero exit status 1.
+[["py1", null, "final-py1"], ["pyN", null, "final-pyN"], ["cand", "rp-cand-20261127-131426-a-0996-fixed", "final-A-0996-handfixed"], ["cand", "rp-cand-20261127-105717-a2-2a32", "final-A2-2a32"], ["cand", "rp-cand-20261127-124136-b-3fc7-fixed", "final-B-3fc7-handfixed"], ["cand", "rp-cand-20261127-120205-c-4f31-fixed", "final-C-4f31-handfixed"], ["cand", "rp-cand-20261127-103759-d-07e3", "final-D-07e3"]]
+{"rep": 1, "label": "final-B-3fc7-handfixed", "rps": 961.3, "p50_ms": 61.7, "p99_ms": 160.4, "errors": 0, "cpu_s_per_1k_req": 0.259, "peak_mem_mb": 14.5, "cold_start_ms": 220, "image_mb": 104.6}
+{"rep": 1, "label": "final-C-4f31-handfixed", "rps": 952.7, "p50_ms": 62.6, "p99_ms": 163.1, "errors": 0, "cpu_s_per_1k_req": 0.144, "peak_mem_mb": 7.5, "cold_start_ms": 154, "image_mb": 147.5}
+{"rep": 1, "label": "final-D-07e3", "rps": 960.7, "p50_ms": 60.1, "p99_ms": 160.3, "errors": 0, "cpu_s_per_1k_req": 0.132, "peak_mem_mb": 7.1, "cold_start_ms": 154, "image_mb": 104.4}
+{"rep": 2, "label": "final-py1", "rps": 899.1, "p50_ms": 78.2, "p99_ms": 167.4, "errors": 0, "cpu_s_per_1k_req": 0.736, "peak_mem_mb": 81.3, "cold_start_ms": 3525, "image_mb": 184.2}
+{"rep": 2, "label": "final-pyN", "rps": 1167.2, "p50_ms": 44.0, "p99_ms": 126.1, "errors": 0, "cpu_s_per_1k_req": 0.686, "peak_mem_mb": 156.7, "cold_start_ms": 3520, "image_mb": 184.2}
+{"rep": 2, "label": "final-A-0996-handfixed", "rps": 949.7, "p50_ms": 62.7, "p99_ms": 163.0, "errors": 0, "cpu_s_per_1k_req": 0.158, "peak_mem_mb": 7.2, "cold_start_ms": 138, "image_mb": 105.1}
+{"rep": 2, "label": "final-A2-2a32", "rps": 953.6, "p50_ms": 59.9, "p99_ms": 162.8, "errors": 0, "cpu_s_per_1k_req": 0.143, "peak_mem_mb": 7.1, "cold_start_ms": 159, "image_mb": 104.6}
+{"rep": 2, "label": "final-B-3fc7-handfixed", "rps": 965.9, "p50_ms": 60.4, "p99_ms": 158.4, "errors": 0, "cpu_s_per_1k_req": 0.25, "peak_mem_mb": 13.6, "cold_start_ms": 133, "image_mb": 104.6}
+{"rep": 2, "label": "final-C-4f31-handfixed", "rps": 953.8, "p50_ms": 62.6, "p99_ms": 162.7, "errors": 0, "cpu_s_per_1k_req": 0.144, "peak_mem_mb": 7.2, "cold_start_ms": 149, "image_mb": 147.5}
+{"rep": 2, "label": "final-D-07e3", "rps": 953.4, "p50_ms": 61.7, "p99_ms": 165.9, "errors": 0, "cpu_s_per_1k_req": 0.139, "peak_mem_mb": 6.8, "cold_start_ms": 147, "image_mb": 104.4}

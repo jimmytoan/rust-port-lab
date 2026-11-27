@@ -1,0 +1,168 @@
+{
+ "builds": true,
+ "build_s": 17.1,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 466,
+  "unsafe": 0,
+  "unwrap": 24,
+  "expect": 0,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "url",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 104.7,
+ "holdout": {
+  "cases": [
+   "ho-head-requests",
+   "ho-post-health"
+  ],
+  "cases_differing": 2,
+  "diffs": [
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "0: POST /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,HEAD"
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "0: HEAD /health",
+    "class": "status",
+    "expected": 405,
+    "got": 200
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "0: HEAD /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "1: HEAD /products/3",
+    "class": "status",
+    "expected": 405,
+    "got": 200
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "1: HEAD /products/3",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "2: HEAD /orders/zz/receipt",
+    "class": "status",
+    "expected": 405,
+    "got": 404
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "2: HEAD /orders/zz/receipt",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   }
+  ],
+  "by_class": {
+   "status": 3,
+   "body": 0,
+   "headers": 4,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 172
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 149
+ },
+ "healthcheck": {
+  "ok": false,
+  "exit": 127,
+  "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"python\": executable file not found in $PATH\n"
+ },
+ "load": {
+  "rps": 44.2,
+  "p50_ms": 1344.7,
+  "p99_ms": 4271.8,
+  "errors": 306,
+  "requests": 884,
+  "cpu_s_per_1k_req": 0.733,
+  "peak_mem_mb": 5.1,
+  "cold_start_ms": 222
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": false,
+  "rps_ratio": 0.049,
+  "extra_5xx": 306
+ }
+}

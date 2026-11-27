@@ -1,0 +1,14 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+bytes = "1.12.2"
+http-body-util = "0.1.5"
+redis = { version = "1.8.3", features = ["tokio-comp"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-postgres = "0.7.18"
+uuid = { version = "1.29.3", features = ["v4"] }

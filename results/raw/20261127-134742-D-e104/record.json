@@ -1,0 +1,233 @@
+{
+ "run_id": "20261127-134742-D-e104",
+ "ts": "2026-11-27T06:37:23+00:00",
+ "tag": "full",
+ "arm": "D",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 2768.7,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.4615601,
+  "turns": 19,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 26,
+  "output_tokens": 24597,
+  "cache_read_tokens": 264956,
+  "cache_write_tokens": 75617,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 24597,
+    "cacheReadInputTokens": 264956,
+    "cacheCreationInputTokens": 75617,
+    "webSearchRequests": 0,
+    "costUSD": 0.4615601,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 11385,
+    "cacheCreationEphemeral5mInputTokens": 75617,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 6,
+  "write": 4,
+  "edit": 1,
+  "read": 2,
+  "oracle": 3,
+  "load": 2
+ },
+ "oracle_calls": [
+  {
+   "t": 179,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 1,
+    "diffs": 2,
+    "by_class": {
+     "status": 1,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "db-down"
+   ]
+  },
+  {
+   "t": 301,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  },
+  {
+   "t": 2679,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [
+  {
+   "t": 2559,
+   "builds": true,
+   "rps": 32.0,
+   "p50_ms": 3002.3,
+   "p99_ms": 4497.8,
+   "errors": 204,
+   "cpu_s_per_1k_req": 0.248,
+   "peak_mem_mb": 4.9
+  },
+  {
+   "t": 2606,
+   "builds": true,
+   "rps": 937.9,
+   "p50_ms": 74.2,
+   "p99_ms": 165.8,
+   "errors": 0,
+   "cpu_s_per_1k_req": 0.128,
+   "peak_mem_mb": 6.4
+  }
+ ],
+ "first_oracle": {
+  "t": 179,
+  "cases": [
+   "db-down"
+  ],
+  "cases_differing": 1,
+  "diffs": 2,
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 1.6,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 628,
+   "unsafe": 0,
+   "unwrap": 12,
+   "expect": 8,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": true
+  },
+  "image_mb": 103.6,
+  "holdout": {
+   "cases": [
+    "ho-redis-down-writes"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 1,
+    "body": 2,
+    "headers": 0,
+    "side_effects": 1,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 135
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 165
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 948.8,
+   "p50_ms": 60.5,
+   "p99_ms": 162.2,
+   "errors": 0,
+   "requests": 18975,
+   "cpu_s_per_1k_req": 0.126,
+   "peak_mem_mb": 6.4,
+   "cold_start_ms": 138
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": true,
+   "rps_ratio": 1.055,
+   "extra_5xx": 0
+  }
+ }
+}

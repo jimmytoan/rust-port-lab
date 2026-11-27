@@ -1,0 +1,116 @@
+{
+ "builds": true,
+ "build_s": 25.7,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 380,
+  "unsafe": 0,
+  "unwrap": 20,
+  "expect": 5,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 125.4,
+ "holdout": {
+  "cases": [
+   "ho-product-huge-id"
+  ],
+  "cases_differing": 1,
+  "diffs": [
+   {
+    "case": "ho-product-huge-id",
+    "group": "products",
+    "step": "0: GET /products/99999999999999999999",
+    "class": "status",
+    "expected": 404,
+    "got": 422
+   },
+   {
+    "case": "ho-product-huge-id",
+    "group": "products",
+    "step": "0: GET /products/99999999999999999999",
+    "class": "body",
+    "expected": {
+     "detail": "Not Found"
+    },
+    "got": {
+     "detail": [
+      {
+       "type": "int_parsing",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as an integer",
+       "input": "99999999999999999999"
+      }
+     ]
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 243
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 144
+ },
+ "healthcheck": {
+  "ok": false,
+  "exit": 1,
+  "out": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/urllib/request.py\", line 88, in <module>\n    import http.client\nModuleNotFoundError: No module named 'http'\n"
+ },
+ "load": {
+  "rps": 32.1,
+  "p50_ms": 2996.5,
+  "p99_ms": 4188.2,
+  "errors": 140,
+  "requests": 642,
+  "cpu_s_per_1k_req": 0.189,
+  "peak_mem_mb": 5.2,
+  "cold_start_ms": 155
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": false,
+  "rps_ratio": 0.036,
+  "extra_5xx": 140
+ }
+}

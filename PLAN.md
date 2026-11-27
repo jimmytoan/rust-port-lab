@@ -1,4 +1,6 @@
-# Full-run plan (awaiting approval)
+# Full-run plan (approved and run on 27 November 2026; results in `results/full-report.md`)
+
+Done: pre-run changes, self-test, 5 arms x 5 trials ($7.89), final load tests. Not run: the optional GPT-6.1 Terra arm and the optional larger second target (each needs separate approval).
 
 Based on the pilot (`results/pilot-report.md`): ports are cheap ($0.20 to $0.37, 2 to 7 minutes each), nearly correct in every arm, and all three were 30 times slower under load for the same SQL detail the oracle cannot see. The full run keeps the shopfront service and measures both halves of "safe": identical behaviour, and no hidden cost.
 

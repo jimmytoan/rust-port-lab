@@ -1,0 +1,17 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+tokio-postgres = "0.7"
+redis = { version = "0.27", features = ["tokio-comp"] }
+serde_json = "1"
+percent-encoding = "2"
+form_urlencoded = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 3

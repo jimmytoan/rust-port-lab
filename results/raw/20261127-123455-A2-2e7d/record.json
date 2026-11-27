@@ -1,0 +1,142 @@
+{
+ "run_id": "20261127-123455-A2-2e7d",
+ "ts": "2026-11-27T04:41:36+00:00",
+ "tag": "full",
+ "arm": "A2",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 158.0,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.2560443,
+  "turns": 8,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 14,
+  "output_tokens": 17149,
+  "cache_read_tokens": 102738,
+  "cache_write_tokens": 29701,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 17149,
+    "cacheReadInputTokens": 102738,
+    "cacheCreationInputTokens": 29701,
+    "webSearchRequests": 0,
+    "costUSD": 0.2560443,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 7401,
+    "cacheCreationEphemeral5mInputTokens": 29701,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 7,
+  "write": 0,
+  "edit": 0,
+  "read": 0,
+  "oracle": 0
+ },
+ "oracle_calls": [],
+ "load_calls": [],
+ "first_oracle": null,
+ "grade": {
+  "builds": true,
+  "build_s": 14.6,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 349,
+   "unsafe": 0,
+   "unwrap": 28,
+   "expect": 0,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "form_urlencoded",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 104.4,
+  "holdout": {
+   "cases": [
+    "ho-db-down-recover"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 1,
+    "body": 2,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 147
+  },
+  "dev": {
+   "cases": [
+    "db-down"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 1,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 131
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 31.7,
+   "p50_ms": 2992.7,
+   "p99_ms": 4079.5,
+   "errors": 99,
+   "requests": 634,
+   "cpu_s_per_1k_req": 0.273,
+   "peak_mem_mb": 7.1,
+   "cold_start_ms": 140
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": false,
+   "rps_ratio": 0.035,
+   "extra_5xx": 99
+  }
+ }
+}

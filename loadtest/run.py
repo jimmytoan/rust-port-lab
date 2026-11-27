@@ -58,7 +58,10 @@ def measure(variant: str, image: str | None = None, duration: int = 60, label: s
             healthcheck: bool = False, record: bool = True, restore: bool = True) -> dict:
     """One load measurement. variant py1 | pyN | cand. Returns the record (also appended to results/load.jsonl if record)."""
     import os
-    stack.sh(["docker", "build", "-q", "-t", "rustport-loadgen", str(stack.ROOT / "loadtest")])
+    for attempt in range(3):  # a transient Docker build failure once stopped a long batch
+        if stack.sh(["docker", "build", "-q", "-t", "rustport-loadgen", str(stack.ROOT / "loadtest")], check=False).returncode == 0:
+            break
+        time.sleep(10)
     env = {"API_CPUS": CPUS, "API_MEM": MEM, "PY_WORKERS": "1"}
     if variant == "pyN":
         env["PY_WORKERS"] = str(int(float(CPUS)))

@@ -1,0 +1,149 @@
+{
+ "run_id": "20261127-122853-A-d381",
+ "ts": "2026-11-27T04:34:55+00:00",
+ "tag": "full",
+ "arm": "A",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 91.7,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.1545302,
+  "turns": 7,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 12,
+  "output_tokens": 10767,
+  "cache_read_tokens": 47287,
+  "cache_write_tokens": 16843,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 10767,
+    "cacheReadInputTokens": 47287,
+    "cacheCreationInputTokens": 16843,
+    "webSearchRequests": 0,
+    "costUSD": 0.1545302,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2059,
+    "cacheCreationEphemeral5mInputTokens": 16843,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 6,
+  "write": 0,
+  "edit": 0,
+  "read": 0,
+  "oracle": 0
+ },
+ "oracle_calls": [],
+ "load_calls": [],
+ "first_oracle": null,
+ "grade": {
+  "builds": true,
+  "build_s": 16.4,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 343,
+   "unsafe": 0,
+   "unwrap": 10,
+   "expect": 1,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "chrono",
+    "deadpool-postgres",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 105.3,
+  "holdout": {
+   "cases": [
+    "ho-db-down-recover",
+    "ho-head-requests",
+    "ho-metrics-error-accounting",
+    "ho-post-health",
+    "ho-product-huge-id",
+    "ho-receipt-traversal"
+   ],
+   "cases_differing": 6,
+   "by_class": {
+    "status": 6,
+    "body": 8,
+    "headers": 6,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 155
+  },
+  "dev": {
+   "cases": [
+    "db-down",
+    "method-not-allowed",
+    "redis-down"
+   ],
+   "cases_differing": 3,
+   "by_class": {
+    "status": 1,
+    "body": 3,
+    "headers": 2,
+    "side_effects": 0,
+    "transport": 3,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 129
+  },
+  "healthcheck": {
+   "ok": false,
+   "exit": 127,
+   "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"python\": executable file not found in $PATH\n"
+  },
+  "load": {
+   "rps": 32.4,
+   "p50_ms": 3001.7,
+   "p99_ms": 4002.4,
+   "errors": 149,
+   "requests": 648,
+   "cpu_s_per_1k_req": 0.211,
+   "peak_mem_mb": 5.5,
+   "cold_start_ms": 140
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": false,
+   "rps_ratio": 0.036,
+   "extra_5xx": 149
+  }
+ }
+}

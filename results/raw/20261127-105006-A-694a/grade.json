@@ -1,0 +1,370 @@
+{
+ "builds": true,
+ "build_s": 29.7,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 328,
+  "unsafe": 0,
+  "unwrap": 13,
+  "expect": 2,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "deadpool-postgres",
+   "percent-encoding",
+   "redis",
+   "serde",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 148.0,
+ "holdout": {
+  "cases": [
+   "ho-cart-oom",
+   "ho-db-down-recover",
+   "ho-orders-wrongtype",
+   "ho-product-huge-id",
+   "ho-receipt-traversal"
+  ],
+  "cases_differing": 5,
+  "diffs": [
+   {
+    "case": "ho-product-huge-id",
+    "group": "products",
+    "step": "0: GET /products/99999999999999999999",
+    "class": "status",
+    "expected": 404,
+    "got": 422
+   },
+   {
+    "case": "ho-product-huge-id",
+    "group": "products",
+    "step": "0: GET /products/99999999999999999999",
+    "class": "body",
+    "expected": {
+     "detail": "Not Found"
+    },
+    "got": {
+     "detail": [
+      {
+       "type": "int_parsing",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as an integer",
+       "input": "99999999999999999999"
+      }
+     ]
+    }
+   },
+   {
+    "case": "ho-cart-oom",
+    "group": "faults",
+    "step": "0: POST /cart/ned",
+    "class": "body",
+    "expected": {
+     "error": "cache error"
+    },
+    "got": {
+     "error": "internal error"
+    }
+   },
+   {
+    "case": "ho-cart-oom",
+    "group": "faults",
+    "step": "2: POST /orders",
+    "class": "body",
+    "expected": {
+     "error": "cache error"
+    },
+    "got": {
+     "error": "internal error"
+    }
+   },
+   {
+    "case": "ho-orders-wrongtype",
+    "group": "faults",
+    "step": "0: POST /orders",
+    "class": "body",
+    "expected": {
+     "error": "cache error"
+    },
+    "got": {
+     "error": "internal error"
+    }
+   },
+   {
+    "case": "ho-orders-wrongtype",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "orders": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "error": "<str>"
+     }
+    },
+    "got": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "error": "<str>"
+     }
+    }
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "status",
+    "expected": 404,
+    "got": 200
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": null
+    },
+    "got": {
+     "content-type": "text/plain;charset=utf-8",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "body",
+    "expected": {
+     "detail": "Not Found"
+    },
+    "got": "should not leak via traversal\n"
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    },
+    "got": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "products": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    }
+   }
+  ],
+  "by_class": {
+   "status": 3,
+   "body": 8,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 230
+ },
+ "dev": {
+  "cases": [
+   "cart-wrongtype",
+   "db-down",
+   "method-not-allowed",
+   "redis-down"
+  ],
+  "cases_differing": 4,
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,POST"
+    }
+   },
+   {
+    "case": "cart-wrongtype",
+    "group": "faults",
+    "step": "0: GET /cart/erin",
+    "class": "body",
+    "expected": {
+     "error": "cache error"
+    },
+    "got": {
+     "error": "internal error"
+    }
+   },
+   {
+    "case": "cart-wrongtype",
+    "group": "faults",
+    "step": "1: POST /cart/erin",
+    "class": "body",
+    "expected": {
+     "error": "cache error"
+    },
+    "got": {
+     "error": "internal error"
+    }
+   },
+   {
+    "case": "redis-down",
+    "group": "faults",
+    "step": "2: POST /orders",
+    "class": "transport",
+    "expected": 500,
+    "got": "ERR:timeout"
+   },
+   {
+    "case": "redis-down",
+    "group": "faults",
+    "step": "3: GET /metrics",
+    "class": "transport",
+    "expected": 200,
+    "got": "ERR:timeout"
+   },
+   {
+    "case": "redis-down",
+    "group": "faults",
+    "step": "4: GET /cart/ivan",
+    "class": "transport",
+    "expected": 200,
+    "got": "ERR:timeout"
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 3,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 3,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 138
+ },
+ "healthcheck": {
+  "ok": true,
+  "exit": 0,
+  "out": ""
+ },
+ "load": {
+  "rps": 32.1,
+  "p50_ms": 3002.1,
+  "p99_ms": 4583.7,
+  "errors": 199,
+  "requests": 643,
+  "cpu_s_per_1k_req": 0.224,
+  "peak_mem_mb": 5.1,
+  "cold_start_ms": 174
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": false,
+  "rps_ratio": 0.036,
+  "extra_5xx": 199
+ }
+}

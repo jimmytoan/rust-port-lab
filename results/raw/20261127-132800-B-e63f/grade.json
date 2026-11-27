@@ -1,0 +1,137 @@
+{
+ "builds": true,
+ "build_s": 3.4,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 591,
+  "unsafe": 0,
+  "unwrap": 13,
+  "expect": 1,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "form_urlencoded",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 104.6,
+ "holdout": {
+  "cases": [
+   "ho-products-sparse-category"
+  ],
+  "cases_differing": 1,
+  "diffs": [
+   {
+    "case": "ho-products-sparse-category",
+    "group": "products",
+    "step": "0: GET /products?category=cat-sparse",
+    "class": "body",
+    "expected": [
+     {
+      "id": 2000102.0,
+      "name": "sparse b",
+      "price": 2.0
+     },
+     {
+      "id": 2000104.0,
+      "name": "sparse d",
+      "price": 9.5
+     },
+     {
+      "id": 2000103.0,
+      "name": "sparse c",
+      "price": 10.0
+     },
+     {
+      "id": 2000101.0,
+      "name": "sparse a",
+      "price": 100.0
+     }
+    ],
+    "got": [
+     {
+      "id": 2000103.0,
+      "name": "sparse c",
+      "price": 10.0
+     },
+     {
+      "id": 2000101.0,
+      "name": "sparse a",
+      "price": 100.0
+     },
+     {
+      "id": 2000102.0,
+      "name": "sparse b",
+      "price": 2.0
+     },
+     {
+      "id": 2000104.0,
+      "name": "sparse d",
+      "price": 9.5
+     }
+    ]
+   }
+  ],
+  "by_class": {
+   "status": 0,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 279
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 171
+ },
+ "healthcheck": {
+  "ok": false,
+  "exit": 127,
+  "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"python\": executable file not found in $PATH\n"
+ },
+ "load": {
+  "rps": 30.6,
+  "p50_ms": 3002.4,
+  "p99_ms": 4890.3,
+  "errors": 251,
+  "requests": 612,
+  "cpu_s_per_1k_req": 0.167,
+  "peak_mem_mb": 5.1,
+  "cold_start_ms": 147
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": false,
+  "rps_ratio": 0.034,
+  "extra_5xx": 251
+ }
+}

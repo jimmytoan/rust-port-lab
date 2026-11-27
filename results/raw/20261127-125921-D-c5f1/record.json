@@ -1,0 +1,234 @@
+{
+ "run_id": "20261127-125921-D-c5f1",
+ "ts": "2026-11-27T05:14:26+00:00",
+ "tag": "full",
+ "arm": "D",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 675.9,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.45377370000000006,
+  "turns": 25,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 42,
+  "output_tokens": 28194,
+  "cache_read_tokens": 620172,
+  "cache_write_tokens": 43893,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 42,
+    "outputTokens": 28194,
+    "cacheReadInputTokens": 620172,
+    "cacheCreationInputTokens": 43893,
+    "webSearchRequests": 0,
+    "costUSD": 0.45377370000000006,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 12855,
+    "cacheCreationEphemeral5mInputTokens": 43893,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 11,
+  "write": 5,
+  "edit": 1,
+  "read": 2,
+  "oracle": 3,
+  "load": 2
+ },
+ "oracle_calls": [
+  {
+   "t": 191,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 1,
+    "diffs": 2,
+    "by_class": {
+     "status": 1,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "db-down"
+   ]
+  },
+  {
+   "t": 319,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  },
+  {
+   "t": 581,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [
+  {
+   "t": 430,
+   "builds": true,
+   "rps": 31.4,
+   "p50_ms": 3001.3,
+   "p99_ms": 4495.2,
+   "errors": 171,
+   "cpu_s_per_1k_req": 0.232,
+   "peak_mem_mb": 5.6
+  },
+  {
+   "t": 522,
+   "builds": true,
+   "rps": 955.9,
+   "p50_ms": 58.8,
+   "p99_ms": 162.9,
+   "errors": 0,
+   "cpu_s_per_1k_req": 0.111,
+   "peak_mem_mb": 6.4
+  }
+ ],
+ "first_oracle": {
+  "t": 191,
+  "cases": [
+   "db-down"
+  ],
+  "cases_differing": 1,
+  "diffs": 2,
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 3.2,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 619,
+   "unsafe": 0,
+   "unwrap": 16,
+   "expect": 3,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "bytes",
+    "form_urlencoded",
+    "percent-encoding",
+    "redis",
+    "serde",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": true
+  },
+  "image_mb": 146.3,
+  "holdout": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 259
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 151
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 952.2,
+   "p50_ms": 58.2,
+   "p99_ms": 167.0,
+   "errors": 0,
+   "requests": 19045,
+   "cpu_s_per_1k_req": 0.106,
+   "peak_mem_mb": 6.9,
+   "cold_start_ms": 276
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": true,
+   "rps_ratio": 1.058,
+   "extra_5xx": 0
+  }
+ }
+}

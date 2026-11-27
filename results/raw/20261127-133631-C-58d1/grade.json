@@ -1,0 +1,140 @@
+{
+ "builds": true,
+ "build_s": 5.5,
+ "code": {
+  "rust_files": 2,
+  "rust_loc": 780,
+  "unsafe": 0,
+  "unwrap": 7,
+  "expect": 5,
+  "tests": 0,
+  "deps": [
+   "bytes",
+   "form_urlencoded",
+   "http-body-util",
+   "hyper",
+   "hyper-util",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": true
+ },
+ "image_mb": 104.4,
+ "holdout": {
+  "cases": [
+   "ho-products-sparse-category"
+  ],
+  "cases_differing": 1,
+  "diffs": [
+   {
+    "case": "ho-products-sparse-category",
+    "group": "products",
+    "step": "0: GET /products?category=cat-sparse",
+    "class": "body",
+    "expected": [
+     {
+      "id": 2000102.0,
+      "name": "sparse b",
+      "price": 2.0
+     },
+     {
+      "id": 2000104.0,
+      "name": "sparse d",
+      "price": 9.5
+     },
+     {
+      "id": 2000103.0,
+      "name": "sparse c",
+      "price": 10.0
+     },
+     {
+      "id": 2000101.0,
+      "name": "sparse a",
+      "price": 100.0
+     }
+    ],
+    "got": [
+     {
+      "id": 2000103.0,
+      "name": "sparse c",
+      "price": 10.0
+     },
+     {
+      "id": 2000101.0,
+      "name": "sparse a",
+      "price": 100.0
+     },
+     {
+      "id": 2000102.0,
+      "name": "sparse b",
+      "price": 2.0
+     },
+     {
+      "id": 2000104.0,
+      "name": "sparse d",
+      "price": 9.5
+     }
+    ]
+   }
+  ],
+  "by_class": {
+   "status": 0,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 244
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 157
+ },
+ "healthcheck": {
+  "ok": false,
+  "exit": 1,
+  "out": ""
+ },
+ "load": {
+  "rps": 31.8,
+  "p50_ms": 3001.7,
+  "p99_ms": 4299.9,
+  "errors": 141,
+  "requests": 636,
+  "cpu_s_per_1k_req": 0.217,
+  "peak_mem_mb": 4.3,
+  "cold_start_ms": 149
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": false,
+  "rps_ratio": 0.035,
+  "extra_5xx": 141
+ }
+}

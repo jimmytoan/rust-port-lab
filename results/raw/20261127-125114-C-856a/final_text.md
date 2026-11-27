@@ -1,0 +1,5 @@
+DONE. The Rust port is in `/work` (`src/main.rs`, `Cargo.toml`, `Dockerfile`), and the oracle shows 0 differences across all 33 dev-corpus cases. That includes the Redis-down, Postgres-down, pool-exhaustion and full-receipts-volume cases. I didn't do the performance comparison.
+
+- **Behaviour:** the routes, bodies, side effects and failure behaviour follow the Python service, including its quirks. `PORT_NOTES.md` lists them.
+- **Image:** it listens on port 8000 and reads the same environment variables. I used `python:3.13-slim` as the base image only because the compose healthcheck runs `python -c`, so a Python-free image would fail it.
+- **Not covered by the corpus:** I wrote these from my knowledge of FastAPI and pydantic, so treat them as best effort. They are JSON integers beyond u64 in request bodies, and path-id forms like `+5` or `5.0`.

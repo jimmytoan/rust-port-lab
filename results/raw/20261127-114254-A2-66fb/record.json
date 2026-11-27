@@ -1,0 +1,143 @@
+{
+ "run_id": "20261127-114254-A2-66fb",
+ "ts": "2026-11-27T03:49:46+00:00",
+ "tag": "full",
+ "arm": "A2",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 170.5,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.29486850000000003,
+  "turns": 11,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 20,
+  "output_tokens": 19120,
+  "cache_read_tokens": 194960,
+  "cache_write_tokens": 33653,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 19120,
+    "cacheReadInputTokens": 194960,
+    "cacheCreationInputTokens": 33653,
+    "webSearchRequests": 0,
+    "costUSD": 0.29486850000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 8411,
+    "cacheCreationEphemeral5mInputTokens": 33653,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 10,
+  "write": 0,
+  "edit": 0,
+  "read": 0,
+  "oracle": 0
+ },
+ "oracle_calls": [],
+ "load_calls": [],
+ "first_oracle": null,
+ "grade": {
+  "builds": true,
+  "build_s": 17.0,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 508,
+   "unsafe": 0,
+   "unwrap": 11,
+   "expect": 1,
+   "tests": 0,
+   "deps": [
+    "axum",
+    "form_urlencoded",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 147.5,
+  "holdout": {
+   "cases": [
+    "ho-metrics-error-accounting",
+    "ho-product-float-id"
+   ],
+   "cases_differing": 2,
+   "by_class": {
+    "status": 0,
+    "body": 2,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 157
+  },
+  "dev": {
+   "cases": [
+    "product-bad-id"
+   ],
+   "cases_differing": 1,
+   "by_class": {
+    "status": 0,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 139
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 31.1,
+   "p50_ms": 3001.8,
+   "p99_ms": 4609.3,
+   "errors": 198,
+   "requests": 621,
+   "cpu_s_per_1k_req": 0.285,
+   "peak_mem_mb": 5.5,
+   "cold_start_ms": 142
+  },
+  "load_py": {
+   "rps": 899.7,
+   "p50_ms": 78.1,
+   "p99_ms": 164.7,
+   "errors": 0,
+   "requests": 17994,
+   "cpu_s_per_1k_req": 0.685,
+   "peak_mem_mb": 63.2,
+   "cold_start_ms": 3580
+  },
+  "load_gate": {
+   "pass": false,
+   "rps_ratio": 0.035,
+   "extra_5xx": 198
+  }
+ }
+}

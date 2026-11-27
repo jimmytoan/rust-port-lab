@@ -1,0 +1,297 @@
+{
+ "builds": true,
+ "build_s": 22.6,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 324,
+  "unsafe": 0,
+  "unwrap": 11,
+  "expect": 1,
+  "tests": 0,
+  "deps": [
+   "axum",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": false
+ },
+ "image_mb": 104.4,
+ "holdout": {
+  "cases": [
+   "ho-db-down-recover",
+   "ho-head-requests",
+   "ho-post-health",
+   "ho-receipt-traversal"
+  ],
+  "cases_differing": 4,
+  "diffs": [
+   {
+    "case": "ho-post-health",
+    "group": "basic",
+    "step": "0: POST /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,HEAD"
+    }
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "status",
+    "expected": 404,
+    "got": 200
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": null
+    },
+    "got": {
+     "content-type": "text/plain;charset=utf-8",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-receipt-traversal",
+    "group": "receipts",
+    "step": "0: GET /orders/..%2Freceipts%2Fsecret/receipt",
+    "class": "body",
+    "expected": {
+     "detail": "Not Found"
+    },
+    "got": "should not leak via traversal\n"
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "0: GET /products/8",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   },
+   {
+    "case": "ho-db-down-recover",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    },
+    "got": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "products": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "orders_pending": 0.0,
+      "orders_processing": 0.0,
+      "orders_failed": 0.0
+     }
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "0: HEAD /health",
+    "class": "status",
+    "expected": 405,
+    "got": 200
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "0: HEAD /health",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "1: HEAD /products/3",
+    "class": "status",
+    "expected": 405,
+    "got": 200
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "1: HEAD /products/3",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "2: HEAD /orders/zz/receipt",
+    "class": "status",
+    "expected": 405,
+    "got": 404
+   },
+   {
+    "case": "ho-head-requests",
+    "group": "basic",
+    "step": "2: HEAD /orders/zz/receipt",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "GET"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": null
+    }
+   }
+  ],
+  "by_class": {
+   "status": 5,
+   "body": 3,
+   "headers": 5,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 227
+ },
+ "dev": {
+  "cases": [
+   "db-down",
+   "method-not-allowed"
+  ],
+  "cases_differing": 2,
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,HEAD,POST"
+    }
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ],
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 1,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 143
+ },
+ "healthcheck": {
+  "ok": false,
+  "exit": 127,
+  "out": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"python\": executable file not found in $PATH\n"
+ },
+ "load": {
+  "rps": 954.2,
+  "p50_ms": 60.3,
+  "p99_ms": 160.5,
+  "errors": 0,
+  "requests": 19085,
+  "cpu_s_per_1k_req": 0.191,
+  "peak_mem_mb": 9.3,
+  "cold_start_ms": 181
+ },
+ "load_py": {
+  "rps": 899.7,
+  "p50_ms": 78.1,
+  "p99_ms": 164.7,
+  "errors": 0,
+  "requests": 17994,
+  "cpu_s_per_1k_req": 0.685,
+  "peak_mem_mb": 63.2,
+  "cold_start_ms": 3580
+ },
+ "load_gate": {
+  "pass": true,
+  "rps_ratio": 1.061,
+  "extra_5xx": 0
+ }
+}

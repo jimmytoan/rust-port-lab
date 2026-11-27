@@ -4,6 +4,20 @@ Can a coding agent port a working service to Rust safely, and is the "old servic
 
 Anthropic reports porting its Messages API from Python to Rust with Claude writing most of the code and the Python service as the reference (shadow traffic, stage-by-stage diffs). Its post also says 98% of the ported tests passed while only 24% of production inputs matched. This lab reproduces that question at small scale: the same agent ports the same small service three ways, and a hidden holdout corpus grades every port. See [SOURCES.md](SOURCES.md) for exactly what was and was not claimed.
 
+## Results
+
+Full run, 27 November 2026 (25 trials, Sonnet 5.5, $7.89): [`results/full-report.md`](results/full-report.md). Pilot: [`results/pilot-report.md`](results/pilot-report.md).
+
+| Arm | Mean holdout cases differing (of 35) | Pass load gate | Pass healthcheck | Pass all three |
+|---|---|---|---|---|
+| A plain | 5.4 | 0/5 | 3/5 | 0/5 |
+| A2 + corpus file | 2.0 | 2/5 | 3/5 | 0/5 |
+| B + oracle | 1.2 | 0/5 | 3/5 | 0/5 |
+| C + oracle + skill | 0.6 | 1/5 | 4/5 | 0/5 |
+| D + load tool | 0.2 | 5/5 | 5/5 | 4/5 |
+
+The oracle makes ports behave the same; it cannot see a slow query plan, a broken healthcheck or a sort on data the corpus lacks. A tool that measures load fixed the first in every trial.
+
 ## Layout
 
 | Path | What |
