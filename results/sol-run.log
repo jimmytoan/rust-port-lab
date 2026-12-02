@@ -1,0 +1,38 @@
+python baseline (20 s load): {"rps": 873.0, "p99_ms": 172.1, "errors": 0, "cpu_s_per_1k_req": 0.787}
+
+=== 20261201-235240-A-353a arm A gpt-6.2-sol
+    agent stopped (budget) after 521.5s, cost $1.6087, turns 36; grading
+    builds=True holdout: 0/35 cases differ () load: 917.9 rps, 0 err, gate=True healthcheck=True loc=1357 oracle_calls=0 load_calls=0
+python baseline (20 s load): {"rps": 828.0, "p99_ms": 183.5, "errors": 0, "cpu_s_per_1k_req": 0.977}
+
+=== 20261202-003316-C-54dc arm C gpt-6.2-sol
+    agent stopped (done) after 1380.4s, cost $0.518, turns 40; grading
+    builds=True holdout: 0/35 cases differ () load: 955.2 rps, 0 err, gate=True healthcheck=True loc=1302 oracle_calls=5 load_calls=0
+
+=== 20261202-010007-D-2ff7 arm D gpt-6.2-sol
+    agent stopped (done) after 1731.0s, cost $0.5546, turns 37; grading
+    builds=True holdout: 0/35 cases differ () load: 956.2 rps, 0 err, gate=True healthcheck=True loc=1365 oracle_calls=7 load_calls=1
+
+=== 20261202-013246-A-5721 arm A gpt-6.2-sol
+    agent stopped (done) after 459.6s, cost $0.4576, turns 35; grading
+    builds=True holdout: 0/35 cases differ () load: 968.5 rps, 0 err, gate=True healthcheck=True loc=1056 oracle_calls=0 load_calls=0
+
+=== 20261202-014939-C-6c38 arm C gpt-6.2-sol
+    agent stopped (done) after 1069.1s, cost $0.5228, turns 45; grading
+    builds=True holdout: 0/35 cases differ () load: 958.5 rps, 0 err, gate=True healthcheck=True loc=1393 oracle_calls=6 load_calls=0
+
+=== 20261202-021144-D-f1af arm D gpt-6.2-sol
+    agent stopped (done) after 1644.2s, cost $0.5595, turns 41; grading
+    builds=True holdout: 0/35 cases differ () load: 962.5 rps, 0 err, gate=True healthcheck=True loc=1567 oracle_calls=6 load_calls=2
+
+=== 20261202-024254-A-6e40 arm A gpt-6.2-sol
+    agent stopped (done) after 461.7s, cost $0.4369, turns 39; grading
+    builds=True holdout: 0/35 cases differ () load: 942.0 rps, 0 err, gate=True healthcheck=True loc=1180 oracle_calls=0 load_calls=0
+
+=== 20261202-025501-C-77d2 arm C gpt-6.2-sol
+    agent stopped (done) after 1134.3s, cost $0.6408, turns 45; grading
+    builds=True holdout: 0/35 cases differ () load: 953.0 rps, 0 err, gate=True healthcheck=True loc=1644 oracle_calls=5 load_calls=0
+
+=== 20261202-031742-D-a012 arm D gpt-6.2-sol
+    agent stopped (done) after 957.1s, cost $0.5256, turns 39; grading
+    builds=True holdout: 0/35 cases differ () load: 948.6 rps, 0 err, gate=True healthcheck=True loc=1374 oracle_calls=4 load_calls=2

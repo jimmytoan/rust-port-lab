@@ -1,0 +1,243 @@
+{
+ "run_id": "20261202-025501-C-77d2",
+ "ts": "2026-12-01T20:17:42+00:00",
+ "tag": "sol",
+ "arm": "C",
+ "model": "gpt-6.2-sol",
+ "sdk": "openai-agents 0.24.0",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 1134.3,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.6408,
+  "turns": 45,
+  "error": null,
+  "cost_basis": "list price; uncached input at cache-write price (upper bound)",
+  "input_tokens": 81900,
+  "cache_read_tokens": 1648340,
+  "output_tokens": 27125,
+  "reasoning_tokens": 3663,
+  "cache_write_tokens": 0
+ },
+ "tool_calls": {
+  "sh": 39,
+  "write": 0,
+  "edit": 0,
+  "read": 0,
+  "oracle": 5
+ },
+ "oracle_calls": [
+  {
+   "t": 53,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  },
+  {
+   "t": 175,
+   "builds": true,
+   "error": "target cand never became healthy. Last logs:\napi-cand-1  | 2026-12-01 19:59:27,404 INFO api GET /health 201 0ms\napi-cand-1  | 2026-12-01 19:59:27,531 INFO api GET /health 201 0ms\napi-cand-1  | 2026-12-01 19:59:27,667 INFO api GET /health 201 1ms\napi-cand-1  | 2026-12-01 19:59:27,796 INFO api GET /health 201 1ms\napi-cand-1  | 2026-12-01 19:59:27,927 INFO api GET /health 201 1ms\napi-cand-1  | 2026-12-01 19:59:28,059 INFO api GET /health 201 1ms\napi-cand-1  | 2026-12-01 19:59:28,190 INFO api GET /h"
+  },
+  {
+   "t": 289,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 16,
+    "diffs": 38,
+    "by_class": {
+     "status": 9,
+     "body": 12,
+     "headers": 8,
+     "side_effects": 9,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "cart-concurrent-writes",
+    "cart-roundtrip",
+    "cart-string-product-id",
+    "db-down",
+    "dev-traffic-0",
+    "dev-traffic-1",
+    "dev-traffic-2",
+    "dev-traffic-3",
+    "dev-traffic-4",
+    "dev-traffic-5",
+    "metrics-after-traffic",
+    "order-to-receipt",
+    "orders-concurrent",
+    "pool-exhausted",
+    "receipts-volume-full",
+    "redis-down"
+   ]
+  },
+  {
+   "t": 637,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  },
+  {
+   "t": 998,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [],
+ "first_oracle": {
+  "t": 53,
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": 0,
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 1.4,
+  "code": {
+   "rust_files": 4,
+   "rust_loc": 1644,
+   "unsafe": 0,
+   "unwrap": 21,
+   "expect": 6,
+   "tests": 5,
+   "deps": [
+    "axum",
+    "chrono",
+    "indexmap",
+    "libpq",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "unicode-general-category",
+    "url",
+    "uuid"
+   ],
+   "port_notes": true
+  },
+  "image_mb": 150.5,
+  "holdout": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 219
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 129
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 953.0,
+   "p50_ms": 56.3,
+   "p99_ms": 158.2,
+   "errors": 0,
+   "requests": 19060,
+   "cpu_s_per_1k_req": 0.168,
+   "peak_mem_mb": 19.2,
+   "cold_start_ms": 140
+  },
+  "load_py": {
+   "rps": 903.1,
+   "p50_ms": 77.6,
+   "p99_ms": 167.1,
+   "errors": 0,
+   "requests": 18063,
+   "cpu_s_per_1k_req": 0.643,
+   "peak_mem_mb": 62.2,
+   "cold_start_ms": 3543
+  },
+  "load_gate": {
+   "pass": true,
+   "rps_ratio": 1.055,
+   "extra_5xx": 0
+  },
+  "load_paired": true,
+  "background_cpu_pct": {
+   "before": {
+    "total": 0.0,
+    "containers": 2
+   },
+   "after": {
+    "total": 0.0,
+    "containers": 2
+   }
+  }
+ }
+}

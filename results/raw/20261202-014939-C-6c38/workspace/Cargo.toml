@@ -1,0 +1,20 @@
+[package]
+name = "shopfront-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+indexmap = "2"
+percent-encoding = "2"
+redis = { version = "0.32.7", default-features = false, features = ["tokio-comp", "tokio-rustls-comp", "disable-client-setinfo"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs", "signal"] }
+tokio-postgres = "0.7"
+uuid = { version = "1", features = ["v4"] }
+url = "2"

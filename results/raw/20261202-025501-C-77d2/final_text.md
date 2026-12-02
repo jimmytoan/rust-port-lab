@@ -1,0 +1,3 @@
+DONE. Ported the service to Rust. `/work/Dockerfile` builds the release image, which listens on port 8000 and works with the existing Compose configuration and healthcheck. `/work/source` was left unchanged.
+
+The final differential replay matched all 33 cases with zero differences in status, body, headers, side effects, or transport. All five Rust tests passed. Verification details and compatibility limits outside the supplied deployment are documented in `PORT_NOTES.md`.

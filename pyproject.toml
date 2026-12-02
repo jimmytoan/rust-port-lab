@@ -9,6 +9,7 @@ dependencies = [
   "psycopg[binary]==3.2.9",
   "redis==5.2.1",
   "python-dotenv>=1",
+  "openai-agents==0.24.0",
 ]
 
 [tool.uv]

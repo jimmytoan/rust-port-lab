@@ -18,6 +18,8 @@ Full run, 27 November 2026 (25 trials, Sonnet 5.5, $7.89): [`results/full-report
 
 The oracle makes ports behave the same; it cannot see a slow query plan, a broken healthcheck or a sort on data the corpus lacks. A tool that measures load fixed the first in every trial.
 
+Second model, GPT-6.2 Sol (3 trials each in arms A, C, D, OpenAI Agents SDK, $4.63): 0 holdout diffs and all three checks passed in **9 of 9** trials, including the plain arm. Sol started the old Python service itself and diffed against it, wrote tests, and never wrote the slow query. Details in the report's "Second model" section.
+
 ## Layout
 
 | Path | What |

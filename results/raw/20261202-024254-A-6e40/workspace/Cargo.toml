@@ -1,0 +1,18 @@
+[package]
+name = "shopfront-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+bb8 = "0.9.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+indexmap = "2.14.0"
+percent-encoding = "2.3.2"
+redis = { version = "0.32.7", default-features = false, features = ["tokio-rustls-comp", "disable-client-setinfo"] }
+ryu = "1.0.23"
+serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "fs", "signal"] }
+tokio-postgres = "0.7.18"
+url = "2.5.8"
+uuid = { version = "1.29.3", features = ["v4"] }

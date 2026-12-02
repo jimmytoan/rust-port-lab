@@ -1,0 +1,3 @@
+DONE. Ported the FastAPI service to Rust and added `/work/Dockerfile`. The image listens on port 8000, uses the same environment variables, and retains Python only for the existing Compose health check. `/work/source` was left unchanged.
+
+The Rust and Python services both passed the same smoke tests against the supplied Postgres, Redis, and receipts volume. The Rust service also passed database pool saturation and dependency outage checks. Docker was unavailable in the sandbox, so the image build and Compose startup were not verified.

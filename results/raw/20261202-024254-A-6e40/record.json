@@ -1,0 +1,136 @@
+{
+ "run_id": "20261202-024254-A-6e40",
+ "ts": "2026-12-01T19:55:01+00:00",
+ "tag": "sol",
+ "arm": "A",
+ "model": "gpt-6.2-sol",
+ "sdk": "openai-agents 0.24.0",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 461.7,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.4369,
+  "turns": 39,
+  "error": null,
+  "cost_basis": "list price; uncached input at cache-write price (upper bound)",
+  "input_tokens": 50071,
+  "cache_read_tokens": 931038,
+  "output_tokens": 21864,
+  "reasoning_tokens": 3844,
+  "cache_write_tokens": 0
+ },
+ "tool_calls": {
+  "sh": 38,
+  "write": 0,
+  "edit": 0,
+  "read": 0,
+  "oracle": 0
+ },
+ "oracle_calls": [],
+ "load_calls": [],
+ "first_oracle": null,
+ "grade": {
+  "builds": true,
+  "build_s": 41.1,
+  "code": {
+   "rust_files": 4,
+   "rust_loc": 1180,
+   "unsafe": 0,
+   "unwrap": 17,
+   "expect": 0,
+   "tests": 4,
+   "deps": [
+    "axum",
+    "bb8",
+    "chrono",
+    "indexmap",
+    "percent-encoding",
+    "redis",
+    "ryu",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "url",
+    "uuid"
+   ],
+   "port_notes": false
+  },
+  "image_mb": 151.4,
+  "holdout": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 153
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 158
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 942.0,
+   "p50_ms": 53.4,
+   "p99_ms": 267.4,
+   "errors": 0,
+   "requests": 18839,
+   "cpu_s_per_1k_req": 0.181,
+   "peak_mem_mb": 6.8,
+   "cold_start_ms": 151
+  },
+  "load_py": {
+   "rps": 907.9,
+   "p50_ms": 77.3,
+   "p99_ms": 166.0,
+   "errors": 0,
+   "requests": 18158,
+   "cpu_s_per_1k_req": 0.673,
+   "peak_mem_mb": 62.8,
+   "cold_start_ms": 3519
+  },
+  "load_gate": {
+   "pass": true,
+   "rps_ratio": 1.038,
+   "extra_5xx": 0
+  },
+  "load_paired": true,
+  "background_cpu_pct": {
+   "before": {
+    "total": 37.5,
+    "containers": 4
+   },
+   "after": {
+    "total": 0.0,
+    "containers": 2
+   }
+  }
+ }
+}

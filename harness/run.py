@@ -96,6 +96,22 @@ SKILL_ARMS = ("C", "D")
 LOAD_S = 20
 GATE = {"min_rps_ratio": 0.9, "max_extra_5xx": 0}
 _PY_LOAD: dict = {}
+PAIRED = False  # --paired-baseline
+
+
+def background_cpu() -> dict:
+    """CPU % of every container on the host that is not this lab's (docker stats snapshot)."""
+    out = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.Name}} {{.CPUPerc}}"],
+                         capture_output=True, text=True).stdout
+    other = {}
+    for line in out.splitlines():
+        name, _, pct = line.partition(" ")
+        if not name.startswith(("rustport-", "rp-")):
+            try:
+                other[name] = float(pct.rstrip("%"))
+            except ValueError:
+                pass
+    return {"total": round(sum(other.values()), 1), "containers": len(other)}
 
 
 def py_baseline() -> dict:
@@ -205,7 +221,11 @@ def grade(ws: Path, tag: str, log) -> dict:
         except Exception as exc:  # never became healthy, etc.
             g[name] = {"error": f"{type(exc).__name__}: {str(exc)[:1500]}"}
     try:
-        py = py_baseline()
+        bg0 = background_cpu()
+        if PAIRED:  # other labs share the Docker host: measure Python right before the port, under the same background
+            py = loadtest.measure("py1", duration=LOAD_S, label=f"paired-baseline-{tag}", record=True, restore=True)
+        else:
+            py = py_baseline()
         cand = loadtest.measure("cand", image=tag, duration=LOAD_S, label=f"grade-{tag}", healthcheck=True,
                                 record=True, restore=True)
         g["healthcheck"] = cand.pop("healthcheck", None)
@@ -213,6 +233,8 @@ def grade(ws: Path, tag: str, log) -> dict:
                                               "peak_mem_mb", "cold_start_ms")}
         g["load_py"] = {k: py.get(k) for k in g["load"]}
         g["load_gate"] = load_gate(cand, py)
+        g["load_paired"] = PAIRED
+        g["background_cpu_pct"] = {"before": bg0, "after": background_cpu()}
     except Exception as exc:
         g["load"] = {"error": f"{type(exc).__name__}: {str(exc)[:1500]}"}
     return g
@@ -387,7 +409,15 @@ async def one_run(arm: str, model: str, tag: str) -> dict:
                     agent["stopped_by"], agent["error"] = "error", str(getattr(msg, "errors", None) or msg.subtype)
 
     try:
-        await asyncio.wait_for(drive(), timeout=LIMITS["wall_s"])
+        if model.startswith("gpt"):
+            from . import openai_driver
+
+            async def drive_gpt() -> None:
+                nonlocal final_text
+                final_text = await openai_driver.drive(model, SYSTEM, prompt, tools, LIMITS, tlog, agent)
+            await asyncio.wait_for(drive_gpt(), timeout=LIMITS["wall_s"])
+        else:
+            await asyncio.wait_for(drive(), timeout=LIMITS["wall_s"])
     except asyncio.TimeoutError:
         agent["stopped_by"] = "wall_clock"
     except Exception as exc:
@@ -401,7 +431,7 @@ async def one_run(arm: str, model: str, tag: str) -> dict:
     first = next((c for c in oracle_calls if c.get("builds") and "summary" in c), None)
     record = {
         "run_id": run_id, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tag": tag, "arm": arm,
-        "model": model, "sdk": f"claude-agent-sdk {version('claude-agent-sdk')}", "effort": "medium",
+        "model": model, "sdk": (f"openai-agents {version('openai-agents')}" if model.startswith("gpt") else f"claude-agent-sdk {version('claude-agent-sdk')}"), "effort": "medium",
         "rust_image": RUST_IMAGE, "limits": LIMITS, "elapsed_s": elapsed, "agent": agent, "tool_calls": counters,
         "oracle_calls": [{k: v for k, v in c.items() if k != "diffs"} for c in oracle_calls], "load_calls": load_calls,
         "first_oracle": ({"t": first["t"], **first["summary"], "cases": first["cases"]} if first else None),
@@ -433,10 +463,13 @@ async def main() -> None:
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--resume", action="store_true", help="skip cells this tag already has (errored runs don't count)")
     ap.add_argument("--max-usd", type=float, help="per-run budget override")
+    ap.add_argument("--paired-baseline", action="store_true", help="measure Python right before each port's load gate")
     ap.add_argument("--stop-usd", type=float, default=20.0, help="stop before a run once this tag's spend passes this")
     args = ap.parse_args()
     if args.max_usd:
         LIMITS["max_usd"] = args.max_usd
+    global PAIRED
+    PAIRED = args.paired_baseline
     sh(["docker", "pull", "-q", RUST_IMAGE], timeout=900)
     print("python baseline (20 s load):", json.dumps({k: py_baseline().get(k) for k in ("rps", "p99_ms", "errors", "cpu_s_per_1k_req")}),
           flush=True)

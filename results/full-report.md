@@ -89,6 +89,31 @@ Measured after the matrix with no agent running: 60 s × 3 repeats each, same li
 - **The hand fix is one line in each failing port and nothing else**; the load gate failures were not a property of Rust or of the agent's design, only of that query.
 - B4 uses noticeably more CPU than the other ports (0.26 vs 0.14 to 0.16). Not investigated.
 
+## Second model: GPT-6.2 Sol (2 December 2026)
+
+Arms A, C and D, 3 trials each, `gpt-6.2-sol` at reasoning effort medium through the OpenAI Agents SDK 0.24.0 (`harness/openai_driver.py`). Same task text, system prompt, five tools (the same Python functions, wrapped for the other SDK), limits, holdout, grading and load gate. **Spend: $4.63** (cap $8), at list price ($2.00 input, $0.10 cached input, $10.00 output per million tokens), with all uncached input charged at the $2.50 cache-write price, so a slight upper bound. Records: `results/runs.jsonl`, tag `sol`.
+
+| Arm | Holdout cases differing (of 35) | Pass load gate | Pass healthcheck | **Pass all three** | Mean cost | Median wall | Median model calls | Mean Rust lines | Rust tests written |
+|---|---|---|---|---|---|---|---|---|---|
+| A plain | 0, 0, 0 | 3/3 | 3/3 | **3/3** | $0.44 | 7.7 min | 36 | 1,198 | 4, 2, 4 |
+| C oracle + skill | 0, 0, 0 | 3/3 | 3/3 | **3/3** | $0.56 | 18.9 min | 45 | 1,446 | 6, 5, 5 |
+| D + load tool | 0, 0, 0 | 3/3 | 3/3 | **3/3** | $0.55 | 27.4 min | 39 | 1,435 | 5, 4, 4 |
+
+Sonnet 5.5 for comparison, same arms: all three checks 0/5, 0/5, 4/5.
+
+What Sol did differently:
+- **It built its own oracle when it had none.** In 8 of 9 trials, including all three plain ones, it installed the Python service's requirements in the dev container, started the original with uvicorn next to its own build, and compared their responses by hand. In 4 of 9 it also probed fault paths by hand, for example by pointing its build at closed ports. Only 2 of 25 Sonnet agents ran the Python service (C2 and C5, both arms with the oracle already available), and none probed fault paths by hand.
+- **It wrote tests**: 2 to 6 Rust tests in every trial (Sonnet: 0 in 25).
+- **It never wrote the slow query.** All six Sol ports that cast the price sort on `products.price`, and the other three don't cast. No transcript mentions indexes or query plans, so like Sonnet's three accidental passes this looks like a coding habit, not a diagnosis. Its D agents' first `run_load` calls already passed (943 to 960 req/s, 0 errors). The three ports that cast to text still sort numerically, so the sparse-category case passes too.
+- **Its first oracle run was already clean** in all 6 oracle-arm trials (Sonnet: 7 of 15), and it kept running the oracle anyway (4 to 7 runs per trial, against Sonnet's 1 to 4).
+- **It costs more and takes longer**: about 2.4 times Sonnet's cost in arm A ($0.44 against $0.18) and about 4.8 times the wall time; Sol's ports are about three times longer (1,198 against 399 lines in arm A). CPU per 1,000 requests under the gate load: 0.13 to 0.22 (Python 0.64 to 0.79 in the paired runs).
+
+Caveats specific to this run:
+- **Model plus SDK.** The agent loops differ (tool-call format, how calls are counted, caching), so this compares Sol in the OpenAI Agents SDK with Sonnet in the Claude Agent SDK, not the two models alone.
+- **Three trials per arm.** 9 of 9 against 4 of 15 is a large difference, but the arm-to-arm question (does the oracle or load tool help Sol?) cannot be answered here: there is nothing left to improve.
+- **Shared Docker host.** soak-lab and queue-lab ran containers during trials 2 to 6. Each load gate was measured against a fresh Python run taken just before it (the "paired" baseline: 878 to 912 req/s, against 900 last week), and the other labs' CPU use was recorded with every grade (0 to 159% of one CPU). Every Sol port cleared the gate by a wide margin (ratio 1.04 to 1.09), so the conclusion does not depend on that noise; the CPU-per-request figures are less reliable than the Sonnet ones.
+- **Trial A1 was cut short.** The first version of the cost accounting charged cached input at the full price, so A1 reached the $1.60 per-trial budget after 36 calls (about $0.42 at the corrected price) and stopped before declaring itself done. Its port still passes all three checks; the record keeps both figures. The accounting was fixed before the other eight trials.
+
 ## What this means for the post's question
 
 "Can a coding agent port a working service to Rust safely, and is the old service as oracle what makes it safe?" On this service, with this model:
@@ -96,11 +121,12 @@ Measured after the matrix with no agent running: 60 s × 3 repeats each, same li
 - **The oracle makes the port behave the same, and most of that comes from showing the agent what will be checked.** Mean holdout differences fall from 5.4 to 2.0 with a corpus file alone, then to 1.2 with the runnable oracle and 0.6 with oracle plus skill.
 - **The oracle does not make the port safe.** 0 of 10 B and C ports passed every check. The failures are the kind a request-by-request replay cannot see by construction: a query plan, a healthcheck that runs in a different process, and a sort order on data the corpus does not contain.
 - **What made ports safe was measuring the property that matters.** Arm D's only addition is a load tool, and it moved the load gate from 1 of 10 to 5 of 5. Combined with the oracle and skill, 4 of 5 D ports passed all three checks.
+- **The second model changes the emphasis.** GPT-6.2 Sol passed every check in 9 of 9 trials, even with no oracle and no load tool, because it built the oracle itself (it ran the old service and diffed against it) and never wrote the slow query. So the oracle-blind failures above depend on the model's habits; what the oracle and load tool did for Sonnet was supply the checking Sol did on its own. "The old service as oracle" is what made ports behave the same in both models; whether you have to hand it to the agent depends on the agent.
 - Anthropic's own account fits this. Its tests passed at 98% while only 24% of production inputs matched, and what closed the gap was shadow traffic against real load (see `SOURCES.md`). Shadow traffic is an oracle and a load test at once; a recorded-corpus oracle is only the first half.
 
 ## Limits
 
-One model (Sonnet 5.5, effort medium), one small I/O-bound service (164 lines of Python), five trials per arm. Differences of one or two holdout cases between B, C and D are within trial-to-trial noise. The two v2 holdout cases were written after the pilot, knowing the pilot's failure modes; they are disclosed as such, and removing them changes the means to A 4.8, A2 1.6, B 0.4, C 0.2, D 0.2. Load numbers come from a laptop Docker host shared with nothing else, but it slowed down twice during the day (noted above). The skill tested is the one committed before the run (`eb81582`); changes suggested by these results are listed below and not yet applied.
+Two models (Sonnet 5.5 with five trials per arm; GPT-6.2 Sol with three trials in three arms, in a different SDK), one small I/O-bound service (164 lines of Python). Differences of one or two holdout cases between B, C and D are within trial-to-trial noise. The two v2 holdout cases were written after the pilot, knowing the pilot's failure modes; they are disclosed as such, and removing them changes the means to A 4.8, A2 1.6, B 0.4, C 0.2, D 0.2. Load numbers come from a laptop Docker host shared with nothing else, but it slowed down twice during the day (noted above). The skill tested is the one committed before the run (`eb81582`); changes suggested by these results are listed below and not yet applied.
 
 ## Suggested changes to the skill (not applied; would need a new run)
 
