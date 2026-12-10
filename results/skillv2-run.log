@@ -1,0 +1,14 @@
+python baseline (20 s load): {"rps": 842.5, "p99_ms": 223.5, "errors": 0, "cpu_s_per_1k_req": 0.823}
+
+=== 20261210-121221-C2-f1c2 arm C2 claude-sonnet-5-5
+    agent stopped (error) after 2.8s, cost $0, turns 1; grading
+    builds=False holdout: -/- cases differ () load: - rps, - err, gate=None healthcheck=None loc=0 oracle_calls=0 load_calls=0
+
+=== 20261210-121228-C2-3f79 arm C2 claude-sonnet-5-5
+    agent stopped (error) after 2.5s, cost $0, turns 1; grading
+    builds=False holdout: -/- cases differ () load: - rps, - err, gate=None healthcheck=None loc=0 oracle_calls=0 load_calls=0
+
+=== 20261210-121231-C2-febf arm C2 claude-sonnet-5-5
+    agent stopped (error) after 2.3s, cost $0, turns 1; grading
+    builds=False holdout: -/- cases differ () load: - rps, - err, gate=None healthcheck=None loc=0 oracle_calls=0 load_calls=0
+STOP: more than two runs in a row failed on errors

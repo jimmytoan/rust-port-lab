@@ -1,0 +1,15 @@
+{
+ "builds": false,
+ "build_s": 0.0,
+ "code": {
+  "rust_files": 0,
+  "rust_loc": 0,
+  "unsafe": 0,
+  "unwrap": 0,
+  "expect": 0,
+  "tests": 0,
+  "deps": [],
+  "port_notes": false
+ },
+ "build_log_tail": "no /work/Dockerfile"
+}

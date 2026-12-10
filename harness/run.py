@@ -7,7 +7,8 @@ Arms (same task text, same model, same tools except where noted):
   A plain  : Python source + task. May write its own tests.
   A2 corpus: A + the dev corpus and the oracle's rules as files, but no tool to replay them.
   B oracle : A2 + run_oracle tool.
-  C skill  : B + skills/port-with-oracle/SKILL.md, which the prompt tells it to follow.
+  C skill  : B + skills/port-with-oracle/versions/SKILL.v1.md (as tested in the full run), which the prompt tells it to follow.
+  C2 skill2: B + skills/port-with-oracle/SKILL.md (v2, revised after the full run); same prompt text as C.
   D load   : C + run_load tool (the same 20 s load test grading uses, Python's numbers alongside).
 Every finished run is graded on the hidden holdout corpus (never in the workspace), on the dev corpus, with the original
 compose healthcheck run inside the container, and with a 20 s load test against Python's numbers (the load gate).
@@ -90,9 +91,11 @@ You also have a `run_load` tool: it builds /work/Dockerfile, starts it in the st
 Python service, runs a 20-second load test with the shop's traffic mix (64 connections), and prints throughput, latency, 5xx count,
 CPU seconds per 1,000 requests and peak memory next to the Python service's numbers. It takes about a minute.
 """
-ORACLE_ARMS = ("B", "C", "D")
-CORPUS_ARMS = ("A2", "B", "C", "D")
-SKILL_ARMS = ("C", "D")
+ARM_TEXT["C2"] = ARM_TEXT["C"]
+ORACLE_ARMS = ("B", "C", "C2", "D")
+CORPUS_ARMS = ("A2", "B", "C", "C2", "D")
+SKILL_ARMS = ("C", "C2", "D")
+SKILL_FILE = {"C": "versions/SKILL.v1.md", "D": "versions/SKILL.v1.md", "C2": "SKILL.md"}
 LOAD_S = 20
 GATE = {"min_rps_ratio": 0.9, "max_extra_5xx": 0}
 _PY_LOAD: dict = {}
@@ -160,7 +163,7 @@ def make_workspace(run_dir: Path, arm: str) -> Path:
         shutil.copy(DEV_CORPUS, ws / "oracle" / "dev.jsonl")
         shutil.copy(ROOT / "oracle" / "RULES.md", ws / "oracle" / "RULES.md")
     if arm in SKILL_ARMS:
-        shutil.copy(ROOT / "skills" / "port-with-oracle" / "SKILL.md", ws / "SKILL.md")
+        shutil.copy(ROOT / "skills" / "port-with-oracle" / SKILL_FILE[arm], ws / "SKILL.md")
     return ws
 
 
