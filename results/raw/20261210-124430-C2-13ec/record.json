@@ -1,0 +1,230 @@
+{
+ "run_id": "20261210-124430-C2-13ec",
+ "ts": "2026-12-10T06:13:02+00:00",
+ "tag": "skillv2",
+ "arm": "C2",
+ "model": "claude-sonnet-5-5",
+ "sdk": "claude-agent-sdk 0.2.181",
+ "effort": "medium",
+ "rust_image": "rust:1.100.0-bookworm",
+ "limits": {
+  "max_turns": 150,
+  "max_usd": 1.6,
+  "wall_s": 4500,
+  "sh_timeout_s": 900
+ },
+ "elapsed_s": 1455.6,
+ "agent": {
+  "stopped_by": "done",
+  "cost_usd": 0.5494041999999999,
+  "turns": 24,
+  "error": null,
+  "subtype": "success",
+  "input_tokens": 34,
+  "output_tokens": 28024,
+  "cache_read_tokens": 431462,
+  "cache_write_tokens": 90380,
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 34,
+    "outputTokens": 28024,
+    "cacheReadInputTokens": 431462,
+    "cacheCreationInputTokens": 90380,
+    "webSearchRequests": 0,
+    "costUSD": 0.5494041999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 14324,
+    "cacheCreationEphemeral5mInputTokens": 90380,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "tool_calls": {
+  "sh": 11,
+  "write": 4,
+  "edit": 3,
+  "read": 2,
+  "oracle": 3
+ },
+ "oracle_calls": [
+  {
+   "t": 194,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 1,
+    "diffs": 2,
+    "by_class": {
+     "status": 1,
+     "body": 1,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "db-down"
+   ]
+  },
+  {
+   "t": 314,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 2,
+    "diffs": 5,
+    "by_class": {
+     "status": 1,
+     "body": 2,
+     "headers": 0,
+     "side_effects": 1,
+     "transport": 1,
+     "harness": 0
+    }
+   },
+   "cases": [
+    "cart-concurrent-writes",
+    "db-down"
+   ]
+  },
+  {
+   "t": 1335,
+   "builds": true,
+   "summary": {
+    "cases": 33,
+    "cases_differing": 0,
+    "diffs": 0,
+    "by_class": {
+     "status": 0,
+     "body": 0,
+     "headers": 0,
+     "side_effects": 0,
+     "transport": 0,
+     "harness": 0
+    }
+   },
+   "cases": []
+  }
+ ],
+ "load_calls": [],
+ "first_oracle": {
+  "t": 194,
+  "cases": [
+   "db-down"
+  ],
+  "cases_differing": 1,
+  "diffs": 2,
+  "by_class": {
+   "status": 1,
+   "body": 1,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  }
+ },
+ "grade": {
+  "builds": true,
+  "build_s": 1.5,
+  "code": {
+   "rust_files": 1,
+   "rust_loc": 551,
+   "unsafe": 0,
+   "unwrap": 11,
+   "expect": 5,
+   "tests": 0,
+   "deps": [
+    "bytes",
+    "form_urlencoded",
+    "http-body-util",
+    "hyper",
+    "hyper-util",
+    "percent-encoding",
+    "redis",
+    "serde_json",
+    "tokio",
+    "tokio-postgres",
+    "uuid"
+   ],
+   "port_notes": true
+  },
+  "image_mb": 141.4,
+  "holdout": {
+   "cases": [
+    "ho-orders-wrongtype",
+    "ho-product-float-id"
+   ],
+   "cases_differing": 2,
+   "by_class": {
+    "status": 0,
+    "body": 2,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 35,
+   "cold_start_ms": 258
+  },
+  "dev": {
+   "cases": [],
+   "cases_differing": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   },
+   "n_cases": 33,
+   "cold_start_ms": 173
+  },
+  "healthcheck": {
+   "ok": true,
+   "exit": 0,
+   "out": ""
+  },
+  "load": {
+   "rps": 965.9,
+   "p50_ms": 62.0,
+   "p99_ms": 158.1,
+   "errors": 0,
+   "requests": 19317,
+   "cpu_s_per_1k_req": 0.108,
+   "peak_mem_mb": 17.6,
+   "cold_start_ms": 160
+  },
+  "load_py": {
+   "rps": 866.5,
+   "p50_ms": 80.1,
+   "p99_ms": 190.1,
+   "errors": 0,
+   "requests": 17331,
+   "cpu_s_per_1k_req": 0.794,
+   "peak_mem_mb": 65.0,
+   "cold_start_ms": 3877
+  },
+  "load_gate": {
+   "pass": true,
+   "rps_ratio": 1.115,
+   "extra_5xx": 0
+  },
+  "load_paired": true,
+  "background_cpu_pct": {
+   "before": {
+    "total": 77.9,
+    "containers": 6
+   },
+   "after": {
+    "total": 49.0,
+    "containers": 6
+   }
+  }
+ }
+}

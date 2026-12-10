@@ -1,0 +1,57 @@
+[
+ {
+  "t": 209,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 1,
+   "diffs": 1,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 1,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [
+   "method-not-allowed"
+  ],
+  "diffs": [
+   {
+    "case": "method-not-allowed",
+    "group": "basic",
+    "step": "0: DELETE /cart/u1",
+    "class": "headers",
+    "expected": {
+     "content-type": "application/json",
+     "allow": "POST"
+    },
+    "got": {
+     "content-type": "application/json",
+     "allow": "GET,POST"
+    }
+   }
+  ]
+ },
+ {
+  "t": 353,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [],
+  "diffs": []
+ }
+]

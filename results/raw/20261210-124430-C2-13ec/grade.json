@@ -1,0 +1,168 @@
+{
+ "builds": true,
+ "build_s": 1.5,
+ "code": {
+  "rust_files": 1,
+  "rust_loc": 551,
+  "unsafe": 0,
+  "unwrap": 11,
+  "expect": 5,
+  "tests": 0,
+  "deps": [
+   "bytes",
+   "form_urlencoded",
+   "http-body-util",
+   "hyper",
+   "hyper-util",
+   "percent-encoding",
+   "redis",
+   "serde_json",
+   "tokio",
+   "tokio-postgres",
+   "uuid"
+  ],
+  "port_notes": true
+ },
+ "image_mb": 141.4,
+ "holdout": {
+  "cases": [
+   "ho-orders-wrongtype",
+   "ho-product-float-id"
+  ],
+  "cases_differing": 2,
+  "diffs": [
+   {
+    "case": "ho-product-float-id",
+    "group": "products",
+    "step": "0: GET /products/1.5",
+    "class": "body",
+    "expected": {
+     "detail": [
+      {
+       "type": "int_parsing",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as an integer",
+       "input": "1.5"
+      }
+     ]
+    },
+    "got": {
+     "detail": [
+      {
+       "type": "int_from_float",
+       "loc": [
+        "path",
+        "pid"
+       ],
+       "msg": "Input should be a valid integer, got a number with a fractional part",
+       "input": "1.5"
+      }
+     ]
+    }
+   },
+   {
+    "case": "ho-orders-wrongtype",
+    "group": "faults",
+    "step": "1: GET /metrics",
+    "class": "body",
+    "expected": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "orders": {
+      "count": 1.0,
+      "errors": 1.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "error": "<str>"
+     }
+    },
+    "got": {
+     "health": {
+      "count": 1.0,
+      "errors": 0.0,
+      "p50_ms": "num",
+      "p95_ms": "num"
+     },
+     "queue": {
+      "error": "<str>"
+     }
+    }
+   }
+  ],
+  "by_class": {
+   "status": 0,
+   "body": 2,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 35,
+  "cold_start_ms": 258
+ },
+ "dev": {
+  "cases": [],
+  "cases_differing": 0,
+  "diffs": [],
+  "by_class": {
+   "status": 0,
+   "body": 0,
+   "headers": 0,
+   "side_effects": 0,
+   "transport": 0,
+   "harness": 0
+  },
+  "n_cases": 33,
+  "cold_start_ms": 173
+ },
+ "healthcheck": {
+  "ok": true,
+  "exit": 0,
+  "out": ""
+ },
+ "load": {
+  "rps": 965.9,
+  "p50_ms": 62.0,
+  "p99_ms": 158.1,
+  "errors": 0,
+  "requests": 19317,
+  "cpu_s_per_1k_req": 0.108,
+  "peak_mem_mb": 17.6,
+  "cold_start_ms": 160
+ },
+ "load_py": {
+  "rps": 866.5,
+  "p50_ms": 80.1,
+  "p99_ms": 190.1,
+  "errors": 0,
+  "requests": 17331,
+  "cpu_s_per_1k_req": 0.794,
+  "peak_mem_mb": 65.0,
+  "cold_start_ms": 3877
+ },
+ "load_gate": {
+  "pass": true,
+  "rps_ratio": 1.115,
+  "extra_5xx": 0
+ },
+ "load_paired": true,
+ "background_cpu_pct": {
+  "before": {
+   "total": 77.9,
+   "containers": 6
+  },
+  "after": {
+   "total": 49.0,
+   "containers": 6
+  }
+ }
+}

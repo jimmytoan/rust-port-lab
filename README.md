@@ -15,6 +15,7 @@ Full run, 27 November 2026 (25 trials, Sonnet 5.5, $7.89): [`results/full-report
 | B + oracle | 1.2 | 0/5 | 3/5 | 0/5 |
 | C + oracle + skill | 0.6 | 1/5 | 4/5 | 0/5 |
 | D + load tool | 0.2 | 5/5 | 5/5 | 4/5 |
+| C2 = C with skill v2 (10 Dec) | 0.4 | 4/5 | 5/5 | 4/5 |
 
 The oracle makes ports behave the same; it cannot see a slow query plan, a broken healthcheck or a sort on data the corpus lacks. A tool that measures load fixed the first in every trial.
 

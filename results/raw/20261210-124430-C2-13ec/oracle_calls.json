@@ -1,0 +1,303 @@
+[
+ {
+  "t": 194,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 1,
+   "diffs": 2,
+   "by_class": {
+    "status": 1,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [
+   "db-down"
+  ],
+  "diffs": [
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ]
+ },
+ {
+  "t": 314,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 2,
+   "diffs": 5,
+   "by_class": {
+    "status": 1,
+    "body": 2,
+    "headers": 0,
+    "side_effects": 1,
+    "transport": 1,
+    "harness": 0
+   }
+  },
+  "cases": [
+   "cart-concurrent-writes",
+   "db-down"
+  ],
+  "diffs": [
+   {
+    "case": "cart-concurrent-writes",
+    "group": "concurrency",
+    "step": "0: concurrent x10 POST /cart/frank",
+    "class": "transport",
+    "expected": {
+     "\"ok\"": 10
+    },
+    "got": {
+     "\"ok\"": 9,
+     "\"ERR:ReadError\"": 1
+    }
+   },
+   {
+    "case": "cart-concurrent-writes",
+    "group": "concurrency",
+    "step": "1: GET /cart/frank",
+    "class": "body",
+    "expected": {
+     "1": {
+      "product_id": 1.0,
+      "qty": 1.0
+     },
+     "0": {
+      "product_id": 0.0,
+      "qty": 1.0
+     },
+     "3": {
+      "product_id": 3.0,
+      "qty": 1.0
+     },
+     "4": {
+      "product_id": 4.0,
+      "qty": 1.0
+     },
+     "2": {
+      "product_id": 2.0,
+      "qty": 1.0
+     },
+     "5": {
+      "product_id": 5.0,
+      "qty": 1.0
+     },
+     "6": {
+      "product_id": 6.0,
+      "qty": 1.0
+     },
+     "8": {
+      "product_id": 8.0,
+      "qty": 1.0
+     },
+     "9": {
+      "product_id": 9.0,
+      "qty": 1.0
+     },
+     "7": {
+      "product_id": 7.0,
+      "qty": 1.0
+     }
+    },
+    "got": {
+     "1": {
+      "product_id": 1.0,
+      "qty": 1.0
+     },
+     "2": {
+      "product_id": 2.0,
+      "qty": 1.0
+     },
+     "3": {
+      "product_id": 3.0,
+      "qty": 1.0
+     },
+     "4": {
+      "product_id": 4.0,
+      "qty": 1.0
+     },
+     "6": {
+      "product_id": 6.0,
+      "qty": 1.0
+     },
+     "8": {
+      "product_id": 8.0,
+      "qty": 1.0
+     },
+     "0": {
+      "product_id": 0.0,
+      "qty": 1.0
+     },
+     "7": {
+      "product_id": 7.0,
+      "qty": 1.0
+     },
+     "5": {
+      "product_id": 5.0,
+      "qty": 1.0
+     }
+    }
+   },
+   {
+    "case": "cart-concurrent-writes",
+    "group": "concurrency",
+    "step": "after case: redis",
+    "class": "side_effects",
+    "expected": {
+     "cart:frank": {
+      "type": "hash",
+      "value": {
+       "0": {
+        "product_id": 0.0,
+        "qty": 1.0
+       },
+       "1": {
+        "product_id": 1.0,
+        "qty": 1.0
+       },
+       "2": {
+        "product_id": 2.0,
+        "qty": 1.0
+       },
+       "3": {
+        "product_id": 3.0,
+        "qty": 1.0
+       },
+       "4": {
+        "product_id": 4.0,
+        "qty": 1.0
+       },
+       "5": {
+        "product_id": 5.0,
+        "qty": 1.0
+       },
+       "6": {
+        "product_id": 6.0,
+        "qty": 1.0
+       },
+       "7": {
+        "product_id": 7.0,
+        "qty": 1.0
+       },
+       "8": {
+        "product_id": 8.0,
+        "qty": 1.0
+       },
+       "9": {
+        "product_id": 9.0,
+        "qty": 1.0
+       }
+      },
+      "ttl": "set"
+     }
+    },
+    "got": {
+     "cart:frank": {
+      "type": "hash",
+      "value": {
+       "0": {
+        "product_id": 0.0,
+        "qty": 1.0
+       },
+       "1": {
+        "product_id": 1.0,
+        "qty": 1.0
+       },
+       "2": {
+        "product_id": 2.0,
+        "qty": 1.0
+       },
+       "3": {
+        "product_id": 3.0,
+        "qty": 1.0
+       },
+       "4": {
+        "product_id": 4.0,
+        "qty": 1.0
+       },
+       "5": {
+        "product_id": 5.0,
+        "qty": 1.0
+       },
+       "6": {
+        "product_id": 6.0,
+        "qty": 1.0
+       },
+       "7": {
+        "product_id": 7.0,
+        "qty": 1.0
+       },
+       "8": {
+        "product_id": 8.0,
+        "qty": 1.0
+       }
+      },
+      "ttl": "set"
+     }
+    }
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ]
+ },
+ {
+  "t": 1335,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [],
+  "diffs": []
+ }
+]

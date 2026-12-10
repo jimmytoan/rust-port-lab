@@ -114,6 +114,25 @@ Caveats specific to this run:
 - **Shared Docker host.** soak-lab and queue-lab ran containers during trials 2 to 6. Each load gate was measured against a fresh Python run taken just before it (the "paired" baseline: 878 to 912 req/s, against 900 last week), and the other labs' CPU use was recorded with every grade (0 to 159% of one CPU). Every Sol port cleared the gate by a wide margin (ratio 1.04 to 1.09), so the conclusion does not depend on that noise; the CPU-per-request figures are less reliable than the Sonnet ones.
 - **Trial A1 was cut short.** The first version of the cost accounting charged cached input at the full price, so A1 reached the $1.60 per-trial budget after 36 calls (about $0.42 at the corrected price) and stopped before declaring itself done. Its port still passes all three checks; the record keeps both figures. The accounting was fixed before the other eight trials.
 
+## Skill v2 (10 December 2026)
+
+The skill was revised with the five changes this report suggested, plus one rule: a missing tool is a blocker to work around, not a step to skip; if it really can't be worked around, list it as an unverified risk. v1, as tested above, is kept at `skills/port-with-oracle/versions/SKILL.v1.md`. New arm **C2**: exactly arm C (oracle, corpus, same prompt), with v2 in place of v1. 5 Sonnet 5.5 trials, **$2.92** (cap $5). Records: `results/runs.jsonl`, tag `skillv2`. Three earlier attempts failed in under 3 s on a revoked API key, cost $0, and are excluded.
+
+| | Holdout cases differing (of 35) | Pass load gate | Pass healthcheck | **Pass all three** | Mean cost | Median wall | Mean Rust lines |
+|---|---|---|---|---|---|---|---|
+| C, skill v1 (full run) | 1, 1, 0, 0, 1 (mean 0.6) | 1/5 | 4/5 | **0/5** | $0.39 | 5.9 min | 650 |
+| C2, skill v2 | 0, 0, 2, 0, 0 (mean 0.4) | 4/5 | 5/5 | **4/5** | $0.58 | 10.2 min | 759 |
+| D, skill v1 + load tool (full run) | 0, 0, 0, 0, 1 (mean 0.2) | 5/5 | 5/5 | **4/5** | $0.45 | 11.3 min | 672 |
+
+What changed in the agents' behaviour:
+- **The slow query, mostly avoided by aliasing.** Four of five v2 ports put the cast under an alias (`price::text AS price_txt`), so `ORDER BY price` sorts on the table column and keeps the index. One said so outright: "The only change is `price::text` in the select list under a different alias, so `ORDER BY price` still sorts on the table column." Two ran `EXPLAIN`. The fifth (C2-5) kept the unaliased cast and failed the gate at 34 req/s.
+- **The text-sort bug went away as a side effect.** Three of the four aliased ports cast to text but sort on the numeric column, so the sparse-category case passes.
+- **No agent ran a comparative load test.** C2-5 ran a load test of its own (about 300 req/s on the list route, no errors) but had no Python baseline, and concluded all was well: "I did not load-test the Python service for comparison." A load test without a baseline did not help. C2-1 tried to start the Python service and gave up when `pip` was missing.
+- **Every agent listed its unverified risks**, as the new rule asks, most often "I didn't run that healthcheck command inside the built image" (there is no Docker in the dev container). All five healthchecks pass anyway.
+- Still no Rust tests (0 in 5), and every agent wrote `PORT_NOTES.md`.
+
+**Caveat, and it is a big one:** v2 contains a sentence learned from this exact failure ("In SQL, `ORDER BY name` may refer to an output column, not the table column"). The agents used that hint, so 4 of 5 shows a well-aimed hint works; it does not show the skill generalises to failures nobody has seen yet. The general parts (measure early, compare query plans, work around missing tools) changed less: two `EXPLAIN` runs and no comparative load test. Arm D got the same result (4 of 5) with v1 and a load tool, and its agents found the cause themselves from the numbers. Load gates in this run were measured against a paired Python baseline (860 to 910 req/s) because soak-lab's containers shared the Docker host (50 to 86% of one CPU).
+
 ## What this means for the post's question
 
 "Can a coding agent port a working service to Rust safely, and is the old service as oracle what makes it safe?" On this service, with this model:
@@ -122,13 +141,14 @@ Caveats specific to this run:
 - **The oracle does not make the port safe.** 0 of 10 B and C ports passed every check. The failures are the kind a request-by-request replay cannot see by construction: a query plan, a healthcheck that runs in a different process, and a sort order on data the corpus does not contain.
 - **What made ports safe was measuring the property that matters.** Arm D's only addition is a load tool, and it moved the load gate from 1 of 10 to 5 of 5. Combined with the oracle and skill, 4 of 5 D ports passed all three checks.
 - **The second model changes the emphasis.** GPT-6.2 Sol passed every check in 9 of 9 trials, even with no oracle and no load tool, because it built the oracle itself (it ran the old service and diffed against it) and never wrote the slow query. So the oracle-blind failures above depend on the model's habits; what the oracle and load tool did for Sonnet was supply the checking Sol did on its own. "The old service as oracle" is what made ports behave the same in both models; whether you have to hand it to the agent depends on the agent.
+- **A better skill helped, mostly through one specific hint.** Skill v2 took arm C from 0 of 5 to 4 of 5 passing all three checks, the same as adding a load tool. But the agents followed the hint about this exact SQL failure, not the general advice to measure: none ran a load test against Python. A tool that measures still beats an instruction to measure.
 - Anthropic's own account fits this. Its tests passed at 98% while only 24% of production inputs matched, and what closed the gap was shadow traffic against real load (see `SOURCES.md`). Shadow traffic is an oracle and a load test at once; a recorded-corpus oracle is only the first half.
 
 ## Limits
 
-Two models (Sonnet 5.5 with five trials per arm; GPT-6.2 Sol with three trials in three arms, in a different SDK), one small I/O-bound service (164 lines of Python). Differences of one or two holdout cases between B, C and D are within trial-to-trial noise. The two v2 holdout cases were written after the pilot, knowing the pilot's failure modes; they are disclosed as such, and removing them changes the means to A 4.8, A2 1.6, B 0.4, C 0.2, D 0.2. Load numbers come from a laptop Docker host shared with nothing else, but it slowed down twice during the day (noted above). The skill tested is the one committed before the run (`eb81582`); changes suggested by these results are listed below and not yet applied.
+Two models (Sonnet 5.5 with five trials per arm; GPT-6.2 Sol with three trials in three arms, in a different SDK), one small I/O-bound service (164 lines of Python). Differences of one or two holdout cases between B, C and D are within trial-to-trial noise. The two v2 holdout cases were written after the pilot, knowing the pilot's failure modes; they are disclosed as such, and removing them changes the means to A 4.8, A2 1.6, B 0.4, C 0.2, D 0.2. Load numbers come from a laptop Docker host shared with nothing else, but it slowed down twice during the day (noted above). The skill tested in the full run is v1 (`eb81582`, kept in `skills/port-with-oracle/versions/`); v2, with the changes listed below, was tested afterwards (section "Skill v2").
 
-## Suggested changes to the skill (not applied; would need a new run)
+## Changes made in skill v2 (tested in section "Skill v2")
 
 1. Measure performance at the first end-to-end slice and after every data-access change, not "only then" at the end, and treat "no tool for it" as a blocker to report, not a step to skip.
 2. Run the deployment's own health and readiness checks inside the built artefact.

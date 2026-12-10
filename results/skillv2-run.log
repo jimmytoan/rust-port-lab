@@ -12,3 +12,24 @@ python baseline (20 s load): {"rps": 842.5, "p99_ms": 223.5, "errors": 0, "cpu_s
     agent stopped (error) after 2.3s, cost $0, turns 1; grading
     builds=False holdout: -/- cases differ () load: - rps, - err, gate=None healthcheck=None loc=0 oracle_calls=0 load_calls=0
 STOP: more than two runs in a row failed on errors
+python baseline (20 s load): {"rps": 884.2, "p99_ms": 169.0, "errors": 0, "cpu_s_per_1k_req": 0.774}
+
+=== 20261210-122021-C2-78cc arm C2 claude-sonnet-5-5
+    agent stopped (done) after 444.4s, cost $0.4365168, turns 21; grading
+    builds=True holdout: 0/35 cases differ () load: 970.1 rps, 0 err, gate=True healthcheck=True loc=649 oracle_calls=2 load_calls=0
+
+=== 20261210-123159-C2-0a52 arm C2 claude-sonnet-5-5
+    agent stopped (done) after 495.1s, cost $0.6038151000000002, turns 26; grading
+    builds=True holdout: 0/35 cases differ () load: 958.4 rps, 0 err, gate=True healthcheck=True loc=760 oracle_calls=1 load_calls=0
+
+=== 20261210-124430-C2-13ec arm C2 claude-sonnet-5-5
+    agent stopped (done) after 1455.6s, cost $0.5494041999999999, turns 24; grading
+    builds=True holdout: 2/35 cases differ (ho-orders-wrongtype, ho-product-float-id) load: 965.9 rps, 0 err, gate=True healthcheck=True loc=551 oracle_calls=3 load_calls=0
+
+=== 20261210-131302-C2-8898 arm C2 claude-sonnet-5-5
+    agent stopped (done) after 612.3s, cost $0.8659880000000002, turns 39; grading
+    builds=True holdout: 0/35 cases differ () load: 959.9 rps, 0 err, gate=True healthcheck=True loc=1159 oracle_calls=3 load_calls=0
+
+=== 20261210-132739-C2-9bcd arm C2 claude-sonnet-5-5
+    agent stopped (done) after 623.4s, cost $0.46844870000000005, turns 22; grading
+    builds=True holdout: 0/35 cases differ () load: 34.2 rps, 66 err, gate=False healthcheck=True loc=678 oracle_calls=3 load_calls=0

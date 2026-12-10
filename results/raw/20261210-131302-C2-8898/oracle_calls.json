@@ -1,0 +1,67 @@
+[
+ {
+  "t": 268,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 1,
+   "diffs": 2,
+   "by_class": {
+    "status": 1,
+    "body": 1,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [
+   "db-down"
+  ],
+  "diffs": [
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "status",
+    "expected": 500,
+    "got": 503
+   },
+   {
+    "case": "db-down",
+    "group": "faults",
+    "step": "0: GET /products?category=cat-2",
+    "class": "body",
+    "expected": {
+     "error": "internal error"
+    },
+    "got": {
+     "error": "database busy"
+    }
+   }
+  ]
+ },
+ {
+  "t": 462,
+  "builds": false
+ },
+ {
+  "t": 476,
+  "builds": true,
+  "summary": {
+   "cases": 33,
+   "cases_differing": 0,
+   "diffs": 0,
+   "by_class": {
+    "status": 0,
+    "body": 0,
+    "headers": 0,
+    "side_effects": 0,
+    "transport": 0,
+    "harness": 0
+   }
+  },
+  "cases": [],
+  "diffs": []
+ }
+]
