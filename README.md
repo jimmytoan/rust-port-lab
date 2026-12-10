@@ -2,6 +2,8 @@
 
 Can a coding agent port a working service to Rust safely, and is the "old service as oracle" what makes it safe?
 
+**Write-up:** [I Had AI Agents Port a Python Service to Rust 39 Times. The Old Service as Oracle Made Them Correct, Not Safe](https://jimmytoan.com/technology/ai-agents-port-python-to-rust-oracle). Every table is in [results/full-report.md](results/full-report.md).
+
 Anthropic reports porting its Messages API from Python to Rust with Claude writing most of the code and the Python service as the reference (shadow traffic, stage-by-stage diffs). Its post also says 98% of the ported tests passed while only 24% of production inputs matched. This lab reproduces that question at small scale: the same agent ports the same small service three ways, and a hidden holdout corpus grades every port. See [SOURCES.md](SOURCES.md) for exactly what was and was not claimed.
 
 ## Results
